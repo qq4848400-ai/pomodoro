@@ -136,17 +136,20 @@ h3{font-size:15px;margin:18px 0 0}
   function mins(m){return D.s[m]*60}
   function dk(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
   function nb(){return D.round%D.s.every===0?"long":"short"}
+  var V=null;
+  function view(m){V=(m===D.mode)?null:m;var a=V||D.mode;document.documentElement.style.setProperty("--accent","var("+COL[a]+")");document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===a)});draw()}
   function setMode(m,keep){
-    D.mode=m;total=mins(m);left=total;stop();
+    V=null;D.mode=m;total=mins(m);left=total;stop();
     document.documentElement.style.setProperty("--accent","var("+COL[m]+")");
     document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===m)});
     draw();touch();
   }
   function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
   function draw(){
+    if(V){$("clock").textContent=fmt(mins(V));prog.style.strokeDashoffset=0;$("go").textContent="開始";}else{
     $("clock").textContent=fmt(left);
     prog.style.strokeDashoffset=C*(1-left/total);
-    $("go").textContent=timer?"暫停":(left<total?"繼續":"開始");
+    $("go").textContent=timer?"暫停":(left<total?"繼續":"開始");}
     document.title=(timer?fmt(left)+" ・ ":"")+NAMES[D.mode]+" ・ 番茄鐘";
     var t=D.tasks.find(function(x){return x.id===D.active});
     $("cur").textContent=t?t.text:"尚未選擇待辦";
@@ -177,13 +180,13 @@ h3{font-size:15px;margin:18px 0 0}
       if(D.s.auto)start();
     }
   }
-  $("go").onclick=function(){try{ac()}catch(e){}timer?(stop(),draw(),touch()):start()};
-  $("reset").onclick=function(){setMode(D.mode)};
+  $("go").onclick=function(){try{ac()}catch(e){}if(V){setMode(V);start();return}timer?(stop(),draw(),touch()):start()};
+  $("reset").onclick=function(){setMode(V||D.mode)};
   $("reset-all").onclick=function(){if(!confirm("要把輪數與今天完成的番茄數歸零嗎？完成紀錄不會被刪除。"))return;D.round=0;D.days[dk()]=0;setMode("focus")};
   $("skip").onclick=function(){
     if(D.mode==="focus"){D.round++;setMode(nb())}else setMode("focus");
   };
-  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){view(b.dataset.m)}});
   document.addEventListener("visibilitychange",function(){if(timer)tick()});
 
   function renderList(){
