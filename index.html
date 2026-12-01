@@ -54,6 +54,8 @@ summary{cursor:pointer;color:var(--muted)}
 .hint{color:var(--muted);font-size:13px;margin-top:10px}
 .rounds{font-size:17px;color:var(--ink);margin-top:4px;letter-spacing:2px}
 .small{font-size:13px;padding:6px 14px;color:var(--muted)}
+.sel{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);width:120px}
 .wide{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
@@ -93,6 +95,13 @@ h3{font-size:15px;margin:18px 0 0}
     <input class="wide" id="ms-id" placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
     <div class="row"><button class="btn" id="ms-in">連結 Microsoft</button><button class="btn" id="ms-sync">立即同步</button><button class="btn" id="ms-out">中斷連結</button></div>
     <p class="hint" id="ms-st"></p>
+    <h3>鈴聲</h3>
+    <div class="set">
+      <label for="snd-f">專注結束</label><select id="snd-f" class="sel"></select>
+      <label for="snd-b">休息結束</label><select id="snd-b" class="sel"></select>
+      <label for="vol">音量</label><input id="vol" type="range" min="1" max="100">
+    </div>
+    <div class="row"><button class="btn" id="snd-test-f">試聽專注結束</button><button class="btn" id="snd-test-b">試聽休息結束</button></div>
     <h3>時間設定</h3>
     <div class="set">
       <label for="s-focus">專注（分鐘）</label><input id="s-focus" type="number" min="1" max="180">
@@ -150,7 +159,7 @@ h3{font-size:15px;margin:18px 0 0}
   function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);draw();touch()}
   function stop(){if(timer){clearInterval(timer);timer=null}endAt=null}
   function beep(){
-    try{var a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.15)})}catch(e){}
+    try{play(D.mode==="focus"?(D.s.sndF||"bell"):(D.s.sndB||"chime"))}catch(e){}
     try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
   }
   function finish(){
@@ -165,7 +174,7 @@ h3{font-size:15px;margin:18px 0 0}
       if(D.s.auto)start();
     }
   }
-  $("go").onclick=function(){timer?(stop(),draw(),touch()):start()};
+  $("go").onclick=function(){try{ac()}catch(e){}timer?(stop(),draw(),touch()):start()};
   $("reset").onclick=function(){setMode(D.mode)};
   $("reset-all").onclick=function(){if(!confirm("要把輪數與今天完成的番茄數歸零嗎？完成紀錄不會被刪除。"))return;D.round=0;D.days[dk()]=0;setMode("focus")};
   $("skip").onclick=function(){
@@ -176,9 +185,9 @@ h3{font-size:15px;margin:18px 0 0}
 
   function renderList(){
     var ul=$("list");ul.innerHTML="";
-    if(!D.tasks.length){ul.innerHTML='<div class="empty">還沒有待辦，先新增一件要做的事。</div>'}
+    if(!D.tasks.some(function(t){return !t.done})){ul.innerHTML='<div class="empty">還沒有待辦，先新增一件要做的事。</div>'}
     D.tasks.forEach(function(t){
-      var li=document.createElement("li");
+      if(t.done)return;var li=document.createElement("li");
       li.className=(t.done?"done ":"")+(t.id===D.active?"active":"");
       var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.setAttribute("aria-label","完成");
       cb.onchange=function(){setDone(t,cb.checked)};
@@ -244,7 +253,7 @@ h3{font-size:15px;margin:18px 0 0}
       var r=document.createElement("div");r.className="h";
       var a=document.createElement("span");a.textContent=e.text;
       var b=document.createElement("span");b.className="n";b.textContent=e.pomos+" 個番茄";
-      r.append(a,b);h.appendChild(r);
+      var u=document.createElement("button");u.textContent="復原";u.style.cssText="border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;font-size:13px";u.onclick=function(){var t=D.tasks.find(function(x){return x.id===e.id});if(t)setDone(t,false)};r.append(a,b,u);h.appendChild(r);
     });
   }
   function b64(buf){return btoa(String.fromCharCode.apply(null,buf)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
@@ -337,7 +346,7 @@ h3{font-size:15px;margin:18px 0 0}
     D.u=r.u||0;applying=false;save();
     ["s-focus","s-short","s-long","s-every"].forEach(function(i){$(i).value=D.s[i.slice(2)]});
     renderList();renderHist();draw();
-    if(expired)finish();
+    syncSoundUI();if(expired)finish();
   }
   async function pullState(){
     if(!D.ms.tok||!D.ms.list)return;
@@ -352,6 +361,38 @@ h3{font-size:15px;margin:18px 0 0}
   }
   setInterval(function(){if(document.hidden||!D.ms.tok)return;pn++;pullState();if(pn%3===0)sync()},20000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&D.ms.tok)pullState()});
+  
+  var AC=null,SOUNDS={bell:"清脆鈴聲",chime:"風鈴",wood:"木魚",bowl:"頌缽",marimba:"馬林巴",beep:"電子嗶聲",none:"靜音"};
+  function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+  function tone(f,t0,dur,type,vol){
+    var a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;
+    o.type=type||"sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+0.05);
+  }
+  function play(k){
+    var v=D.s.vol==null?0.6:D.s.vol,m=Math.max(0.02,v*0.5);
+    try{
+      if(k==="bell"){[0,0.7].forEach(function(t){[[880,1],[1318,.5],[2200,.25]].forEach(function(p){tone(p[0],t,1.4,"sine",m*p[1])})})}
+      else if(k==="chime"){[1047,1319,1568,2093].forEach(function(f,i){tone(f,i*0.18,1.0,"sine",m)})}
+      else if(k==="wood"){[0,0.25,0.5].forEach(function(t){tone(800,t,0.12,"triangle",m*1.4);tone(400,t,0.12,"sine",m)})}
+      else if(k==="bowl"){tone(220,0,3.5,"sine",m);tone(441,0,3,"sine",m*.5);tone(663,0,2.5,"sine",m*.25)}
+      else if(k==="marimba"){[659,784,988,784,659].forEach(function(f,i){tone(f,i*0.2,0.35,"triangle",m*1.2)})}
+      else if(k==="beep"){[0,.25,.5].forEach(function(t){tone(880,t,0.15,"square",m*.4)})}
+    }catch(e){}
+  }
+  function syncSoundUI(){
+    $("snd-f").value=D.s.sndF||"bell";$("snd-b").value=D.s.sndB||"chime";$("vol").value=Math.round((D.s.vol==null?0.6:D.s.vol)*100);
+  }
+  ["snd-f","snd-b"].forEach(function(id){
+    var sel=$(id);Object.keys(SOUNDS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=SOUNDS[k];sel.appendChild(o)});
+    sel.onchange=function(){D.s[id==="snd-f"?"sndF":"sndB"]=sel.value;touch();ac();play(sel.value)};
+  });
+  $("vol").oninput=function(){D.s.vol=$("vol").value/100};
+  $("vol").onchange=function(){D.s.vol=$("vol").value/100;touch();play(D.s.sndF||"bell")};
+  $("snd-test-f").onclick=function(){play(D.s.sndF||"bell")};
+  $("snd-test-b").onclick=function(){play(D.s.sndB||"chime")};
+  syncSoundUI();
   setMode(D.mode);renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
 </script>
