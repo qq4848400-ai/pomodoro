@@ -94,6 +94,7 @@ h3{font-size:15px;margin:18px 0 0}
     <h3>Microsoft To Do 同步</h3>
     <input class="wide" id="ms-id" placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
     <div class="row"><button class="btn" id="ms-in">連結 Microsoft</button><button class="btn" id="ms-sync">立即同步</button><button class="btn" id="ms-out">中斷連結</button></div>
+    <div class="set"><label for="ms-list">待辦清單</label><select id="ms-list" class="sel"><option value="">（連結後載入）</option></select></div>
     <p class="hint" id="ms-st"></p>
     <h3>鈴聲</h3>
     <div class="set">
@@ -230,7 +231,7 @@ h3{font-size:15px;margin:18px 0 0}
   };
 
   D.ms=D.ms||{};
-  var SN="番茄鐘同步資料（請勿刪除）",pt=null,applying=false,ready=false,pn=0;
+  var TODAY="今天",SN="番茄鐘同步資料（請勿刪除）",pt=null,applying=false,ready=false,pn=0;
   var DEFAULT_CLIENT_ID="c3d2a158-6df4-4040-8397-3e335a5dfae7";
   if(!D.ms.id&&DEFAULT_CLIENT_ID)D.ms.id=DEFAULT_CLIENT_ID;
   var RU=location.origin+location.pathname,AUTH="https://login.microsoftonline.com/common/oauth2/v2.0/",SC="Tasks.ReadWrite offline_access";
@@ -276,7 +277,15 @@ h3{font-size:15px;margin:18px 0 0}
   async function sync(){
     if(!D.ms.tok)return;setSt("同步中…");
     try{
-      if(!D.ms.list){var l=(await g("/me/todo/lists")).value;D.ms.list=(l.find(function(x){return x.wellknownListName==="defaultList"})||l[0]).id}
+      if(!D.ms.list||!listsLoaded){var l=(await g("/me/todo/lists")).value;listsLoaded=true;
+        if(!D.ms.today){
+          var td=l.find(function(x){return x.displayName===TODAY});
+          if(!td){td=await g("/me/todo/lists","POST",{displayName:TODAY});l.push(td)}
+          if(D.ms.list!==td.id){D.ms.list=td.id;D.ms.stid=null;D.tasks=D.tasks.filter(function(t){return !t.ms})}
+          D.ms.today=true;save();
+        }
+        if(!D.ms.list||!l.some(function(x){return x.id===D.ms.list})){D.ms.list=((l.find(function(x){return x.displayName===TODAY}))||l.find(function(x){return x.wellknownListName==="defaultList"})||l[0]).id;D.ms.stid=null}
+        fillLists(l)}
       var rs=(await g("/me/todo/lists/"+D.ms.list+"/tasks?$top=100")).value,map={},keep=[];
       rs.forEach(function(r){map[r.id]=r});
       for(let t of D.tasks){
@@ -297,11 +306,25 @@ h3{font-size:15px;margin:18px 0 0}
       setSt("已同步 "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
     }catch(e){setSt("同步失敗："+e.message)}
   }
+  var listsLoaded=false;
+  function fillLists(l){
+    var sel=$("ms-list");sel.innerHTML="";
+    l.forEach(function(x){var o=document.createElement("option");o.value=x.id;o.textContent=x.displayName;sel.appendChild(o)});
+    sel.value=D.ms.list;
+  }
+  $("ms-list").onchange=function(){
+    var v=$("ms-list").value;if(!v||v===D.ms.list)return;
+    D.ms.list=v;D.ms.stid=null;
+    D.tasks=D.tasks.filter(function(t){return !t.ms});
+    if(!D.tasks.some(function(x){return x.id===D.active}))D.active=null;
+    save();renderList();draw();
+    sync().then(pullState);
+  };
   $("ms-id").value=D.ms.id||"";
   $("ms-id").onchange=function(){D.ms.id=$("ms-id").value.trim();save()};
   $("ms-in").onclick=function(){D.ms.id=$("ms-id").value.trim();if(!D.ms.id){setSt("請先填入 Client ID");return}save();login()};
   $("ms-sync").onclick=function(){D.ms.tok?sync().then(pullState):setSt("請先按「連結 Microsoft」")};
-  $("ms-out").onclick=function(){delete D.ms.tok;D.ms.list=null;save();setSt("已中斷連結")};
+  $("ms-out").onclick=function(){delete D.ms.tok;D.ms.list=null;D.ms.stid=null;listsLoaded=false;$("ms-list").innerHTML='<option value="">（連結後載入）</option>';save();setSt("已中斷連結")};
   setSt(D.ms.tok?"已連結 Microsoft":"尚未連結。需先自行架設並註冊應用程式。");
   var q=new URLSearchParams(location.search);
   if(q.get("code")&&D.ms.id){tokenReq({grant_type:"authorization_code",code:q.get("code"),code_verifier:sessionStorage.getItem("pv")||""}).then(function(){history.replaceState(null,"",RU);return sync().then(pullState)}).catch(function(e){setSt("連結失敗："+e.message)})}
