@@ -128,7 +128,7 @@ h3{font-size:15px;margin:18px 0 0}
     D.mode=m;total=mins(m);left=total;stop();
     document.documentElement.style.setProperty("--accent","var("+COL[m]+")");
     document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===m)});
-    draw();save();
+    draw();touch();
   }
   function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
   function draw(){
@@ -147,7 +147,7 @@ h3{font-size:15px;margin:18px 0 0}
     if(left<=0){left=0;finish();return}
     draw();
   }
-  function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);draw()}
+  function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);draw();touch()}
   function stop(){if(timer){clearInterval(timer);timer=null}endAt=null}
   function beep(){
     try{var a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(function(d){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.15)})}catch(e){}
@@ -165,7 +165,7 @@ h3{font-size:15px;margin:18px 0 0}
       if(D.s.auto)start();
     }
   }
-  $("go").onclick=function(){timer?(stop(),draw()):start()};
+  $("go").onclick=function(){timer?(stop(),draw(),touch()):start()};
   $("reset").onclick=function(){setMode(D.mode)};
   $("reset-all").onclick=function(){if(!confirm("要把輪數與今天完成的番茄數歸零嗎？完成紀錄不會被刪除。"))return;D.round=0;D.days[dk()]=0;setMode("focus")};
   $("skip").onclick=function(){
@@ -183,7 +183,7 @@ h3{font-size:15px;margin:18px 0 0}
       var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.setAttribute("aria-label","完成");
       cb.onchange=function(){setDone(t,cb.checked)};
       var tx=document.createElement("span");tx.className="t";tx.textContent=t.text;
-      tx.onclick=function(){D.active=(D.active===t.id?null:t.id);save();renderList();draw()};
+      tx.onclick=function(){D.active=(D.active===t.id?null:t.id);touch();renderList();draw()};
       var n=document.createElement("span");n.className="n";n.textContent=(t.pomos||0)+" 個番茄";
       var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","刪除");
       x.onclick=function(){var mid=t.ms;ms(async function(){if(mid)await g(TP()+mid,"DELETE")});D.tasks=D.tasks.filter(function(y){return y.id!==t.id});if(D.active===t.id)D.active=null;save();renderList();draw()};
@@ -202,7 +202,7 @@ h3{font-size:15px;margin:18px 0 0}
 
   ["focus","short","long","every"].forEach(function(k){
     var el=$("s-"+k);el.value=D.s[k];
-    el.onchange=function(){var v=parseInt(el.value,10);if(v>0){D.s[k]=v;if(!timer)setMode(D.mode);save()}else el.value=D.s[k]};
+    el.onchange=function(){var v=parseInt(el.value,10);if(v>0){D.s[k]=v;if(!timer)setMode(D.mode);touch()}else el.value=D.s[k]};
   });
   $("s-auto").checked=!!D.s.auto;
   $("s-auto").onchange=function(){D.s.auto=$("s-auto").checked;save()};
@@ -221,6 +221,7 @@ h3{font-size:15px;margin:18px 0 0}
   };
 
   D.ms=D.ms||{};
+  var SN="番茄鐘同步資料（請勿刪除）",pt=null,applying=false,ready=false,pn=0;
   var DEFAULT_CLIENT_ID="c3d2a158-6df4-4040-8397-3e335a5dfae7";
   if(!D.ms.id&&DEFAULT_CLIENT_ID)D.ms.id=DEFAULT_CLIENT_ID;
   var RU=location.origin+location.pathname,AUTH="https://login.microsoftonline.com/common/oauth2/v2.0/",SC="Tasks.ReadWrite offline_access";
@@ -231,7 +232,7 @@ h3{font-size:15px;margin:18px 0 0}
     t.done=v;t.mod=Date.now();
     if(v){if(D.active===t.id)D.active=null;D.hist.unshift({id:t.id,text:t.text,pomos:t.pomos||0,t:Date.now()})}
     else D.hist=D.hist.filter(function(h){return h.id!==t.id});
-    save();renderList();renderHist();draw();
+    touch();renderList();renderHist();draw();
     if(!np)ms(async function(){if(t.ms)await g(TP()+t.ms,"PATCH",{status:v?"completed":"notStarted"})});
   }
   function renderHist(){
@@ -290,13 +291,68 @@ h3{font-size:15px;margin:18px 0 0}
   $("ms-id").value=D.ms.id||"";
   $("ms-id").onchange=function(){D.ms.id=$("ms-id").value.trim();save()};
   $("ms-in").onclick=function(){D.ms.id=$("ms-id").value.trim();if(!D.ms.id){setSt("請先填入 Client ID");return}save();login()};
-  $("ms-sync").onclick=function(){D.ms.tok?sync():setSt("請先按「連結 Microsoft」")};
+  $("ms-sync").onclick=function(){D.ms.tok?sync().then(pullState):setSt("請先按「連結 Microsoft」")};
   $("ms-out").onclick=function(){delete D.ms.tok;D.ms.list=null;save();setSt("已中斷連結")};
   setSt(D.ms.tok?"已連結 Microsoft":"尚未連結。需先自行架設並註冊應用程式。");
   var q=new URLSearchParams(location.search);
-  if(q.get("code")&&D.ms.id){tokenReq({grant_type:"authorization_code",code:q.get("code"),code_verifier:sessionStorage.getItem("pv")||""}).then(function(){history.replaceState(null,"",RU);return sync()}).catch(function(e){setSt("連結失敗："+e.message)})}
-  else if(D.ms.tok)sync();
-  setMode(D.mode);renderList();renderHist();
+  if(q.get("code")&&D.ms.id){tokenReq({grant_type:"authorization_code",code:q.get("code"),code_verifier:sessionStorage.getItem("pv")||""}).then(function(){history.replaceState(null,"",RU);return sync().then(pullState)}).catch(function(e){setSt("連結失敗："+e.message)})}
+  else if(D.ms.tok)sync().then(pullState);
+  
+  function touch(){if(applying||!ready)return;D.u=Date.now();save();pushSoon()}
+  function snap(){
+    var a=D.tasks.find(function(x){return x.id===D.active}),pm={},dy={};
+    D.tasks.forEach(function(t){if(t.ms)pm[t.ms]=t.pomos||0});
+    Object.keys(D.days).slice(-30).forEach(function(k){dy[k]=D.days[k]});
+    return {u:D.u||0,mode:D.mode,run:!!timer,endAt:timer?endAt:null,left:Math.round(left),round:D.round,days:dy,hist:D.hist.slice(0,60),s:D.s,am:a&&a.ms?a.ms:null,pm:pm};
+  }
+  function body(){return {body:{content:JSON.stringify(snap()),contentType:"text"}}}
+  function pushSoon(){if(!D.ms.tok||!D.ms.list)return;clearTimeout(pt);pt=setTimeout(pushState,700)}
+  async function stId(){
+    if(D.ms.stid)return D.ms.stid;
+    var L="/me/todo/lists/"+D.ms.list+"/tasks",r;
+    try{r=(await g(L+"?$filter="+encodeURIComponent("title eq '"+SN+"'"))).value}
+    catch(e){r=(await g(L+"?$top=100")).value.filter(function(x){return x.title===SN})}
+    if(r[0])D.ms.stid=r[0].id;
+    else{var c=await g(L,"POST",Object.assign({title:SN,status:"completed"},body()));D.ms.stid=c.id}
+    save();return D.ms.stid;
+  }
+  async function pushState(){
+    if(!D.ms.tok||!D.ms.list)return;
+    try{var id=await stId();await g(TP()+id,"PATCH",body())}catch(e){}
+  }
+  function apply(r){
+    applying=true;
+    if(D.u===undefined){
+      var m={};D.hist.concat(r.hist||[]).forEach(function(h){m[h.id+"|"+h.t]=h});
+      D.hist=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.t-a.t}).slice(0,60);
+      var dd=Object.assign({},D.days);Object.keys(r.days||{}).forEach(function(k){dd[k]=Math.max(dd[k]||0,r.days[k])});D.days=dd;
+    }else{D.hist=r.hist||[];D.days=r.days||{}}
+    D.round=r.round||0;D.s=Object.assign(D.s,r.s||{});
+    D.tasks.forEach(function(t){if(t.ms&&r.pm&&r.pm[t.ms]!=null)t.pomos=r.pm[t.ms]});
+    var a=D.tasks.find(function(x){return x.ms&&x.ms===r.am});D.active=a?a.id:null;
+    setMode(r.mode);
+    var expired=false;
+    if(r.run&&r.endAt){left=(r.endAt-Date.now())/1000;if(left<=0){left=0;expired=true}else start()}
+    else if(r.left>=0&&r.left<=total)left=r.left;
+    D.u=r.u||0;applying=false;save();
+    ["s-focus","s-short","s-long","s-every"].forEach(function(i){$(i).value=D.s[i.slice(2)]});
+    renderList();renderHist();draw();
+    if(expired)finish();
+  }
+  async function pullState(){
+    if(!D.ms.tok||!D.ms.list)return;
+    try{
+      var t=await g(TP()+await stId()),r=null;
+      try{r=JSON.parse(t.body.content)}catch(e){}
+      if(!r){ready=true;await pushState();return}
+      if(D.u===undefined||r.u>D.u)apply(r);
+      else if(r.u<D.u)pushSoon();
+    }catch(e){}
+    ready=true;
+  }
+  setInterval(function(){if(document.hidden||!D.ms.tok)return;pn++;pullState();if(pn%3===0)sync()},20000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&D.ms.tok)pullState()});
+  setMode(D.mode);renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
 </script>
 </body>
