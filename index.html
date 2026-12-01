@@ -159,8 +159,8 @@ h3{font-size:15px;margin:18px 0 0}
     if(left<=0){left=0;finish();return}
     draw();
   }
-  function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);draw();touch()}
-  function stop(){if(timer){clearInterval(timer);timer=null}endAt=null}
+  function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);yt(D.mode==="focus");draw();touch()}
+  function stop(){if(timer){clearInterval(timer);timer=null}endAt=null;yt(false)}
   function beep(){
     try{play(D.mode==="focus"?(D.s.sndF||"bell"):(D.s.sndB||"chime"))}catch(e){}
     try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
@@ -431,6 +431,11 @@ h3{font-size:15px;margin:18px 0 0}
   syncSoundUI();
   setMode(D.mode);renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
+  var YP=null,YW=false;
+  function yt(on){YW=on;if(YP&&YP.playVideo){try{on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
+  (function(){var d=document.createElement("div");d.id="ytp";d.style.cssText="position:fixed;left:-9999px;top:0;width:200px;height:200px";document.body.appendChild(d);
+    window.onYouTubeIframeAPIReady=function(){YP=new YT.Player("ytp",{videoId:"qmInx4FTrw8",playerVars:{playsinline:1,controls:0,loop:1,playlist:"qmInx4FTrw8"},events:{onReady:function(){if(YW)YP.playVideo()},onStateChange:function(e){if(e.data===0&&YW){YP.seekTo(0);YP.playVideo()}}}})};
+    var sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)})();
 </script>
 </body>
 </html>
