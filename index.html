@@ -221,6 +221,8 @@ h3{font-size:15px;margin:18px 0 0}
   };
 
   D.ms=D.ms||{};
+  var DEFAULT_CLIENT_ID="c3d2a158-6df4-4040-8397-3e335a5dfae7";
+  if(!D.ms.id&&DEFAULT_CLIENT_ID)D.ms.id=DEFAULT_CLIENT_ID;
   var RU=location.origin+location.pathname,AUTH="https://login.microsoftonline.com/common/oauth2/v2.0/",SC="Tasks.ReadWrite offline_access";
   function setSt(s){$("ms-st").textContent=s}
   function TP(){return "/me/todo/lists/"+D.ms.list+"/tasks/"}
