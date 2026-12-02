@@ -285,7 +285,7 @@ h3{font-size:15px;margin:18px 0 0}
   function ms(fn){if(D.ms.tok&&D.ms.list)fn().catch(function(){setSt("同步失敗，請按「立即同步」重試")})}
   function setDone(t,v,np){
     t.done=v;t.mod=Date.now();
-    if(v){if(D.active===t.id)D.active=null;D.hist.unshift({id:t.id,text:t.text,pomos:t.pomos||0,t:Date.now()})}
+    if(v){if(D.active===t.id){var i=D.tasks.indexOf(t),nx=D.tasks.slice(i+1).concat(D.tasks.slice(0,i)).find(function(x){return !x.done});D.active=nx?nx.id:null}D.hist.unshift({id:t.id,text:t.text,pomos:t.pomos||0,t:Date.now()})}
     else D.hist=D.hist.filter(function(h){return h.id!==t.id});
     touch();renderList();renderHist();draw();
     if(!np)ms(async function(){if(t.ms)await g(TP()+t.ms,"PATCH",{status:v?"completed":"notStarted"})});
