@@ -97,14 +97,18 @@ h3{font-size:15px;margin:18px 0 0}
   <details id="hist"><summary>完成紀錄</summary><div id="hl"></div></details>
 
   <details>
-    <summary>設定與備份</summary>
-    <div class="tabs st" id="stabs" role="group" aria-label="設定分類"><button data-p="pg-set" aria-pressed="true">設定與備份</button><button data-p="pg-snd" aria-pressed="false">鈴聲</button></div>
-    <div class="pane" id="pg-set">
-    <h3>Microsoft To Do 同步</h3>
-    <input class="wide" id="ms-id" placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
-    <div class="row"><button class="btn" id="ms-in">連結 Microsoft</button><button class="btn" id="ms-sync">立即同步</button><button class="btn" id="ms-out">中斷連結</button></div>
-    <div class="set"><label for="ms-list">待辦清單</label><select id="ms-list" class="sel"><option value="">（連結後載入）</option></select></div>
-    <p class="hint" id="ms-st"></p>
+    <summary>⚙️ 設定</summary>
+    <div class="tabs st" id="stabs" role="group" aria-label="設定分類"><button data-p="pg-snd" aria-pressed="true">鈴聲</button><button data-p="pg-time" aria-pressed="false">時間設定</button><button data-p="pg-set" aria-pressed="false">設定與備份</button></div>
+    <div class="pane" id="pg-snd">
+    <h3>鈴聲設定</h3>
+    <div class="set">
+      <label for="snd-f">專注結束</label><select id="snd-f" class="sel"></select>
+      <label for="snd-b">休息結束</label><select id="snd-b" class="sel"></select>
+      <label for="vol">音量</label><input id="vol" type="range" min="1" max="100">
+    </div>
+    <div class="row"><button class="btn" id="snd-test-f">試聽專注結束</button><button class="btn" id="snd-test-b">試聽休息結束</button></div>
+    </div>
+    <div class="pane" id="pg-time" hidden>
     <h3>時間設定</h3>
     <div class="set">
       <label for="s-focus">專注（分鐘）</label><input id="s-focus" type="number" min="1" max="180">
@@ -113,21 +117,19 @@ h3{font-size:15px;margin:18px 0 0}
       <label for="s-every">幾個番茄後長休息</label><input id="s-every" type="number" min="2" max="10">
       <label for="s-auto">休息結束自動開始專注</label><input id="s-auto" type="checkbox">
     </div>
+    </div>
+    <div class="pane" id="pg-set" hidden>
+    <h3>Microsoft To Do 同步</h3>
+    <input class="wide" id="ms-id" placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
+    <div class="row"><button class="btn" id="ms-in">連結 Microsoft</button><button class="btn" id="ms-sync">立即同步</button><button class="btn" id="ms-out">中斷連結</button></div>
+    <div class="set"><label for="ms-list">待辦清單</label><select id="ms-list" class="sel"><option value="">（連結後載入）</option></select></div>
+    <p class="hint" id="ms-st"></p>
     <div class="row">
       <button class="btn" id="exp">匯出資料</button>
       <button class="btn" id="imp">匯入資料</button>
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    </div>
-    <div class="pane" id="pg-snd" hidden>
-    <h3>鈴聲設定</h3>
-    <div class="set">
-      <label for="snd-f">專注結束</label><select id="snd-f" class="sel"></select>
-      <label for="snd-b">休息結束</label><select id="snd-b" class="sel"></select>
-      <label for="vol">音量</label><input id="vol" type="range" min="1" max="100">
-    </div>
-    <div class="row"><button class="btn" id="snd-test-f">試聽專注結束</button><button class="btn" id="snd-test-b">試聽休息結束</button></div>
     </div>
   </details>
 </main>
