@@ -66,6 +66,7 @@ li .n{white-space:normal;text-align:right;max-width:45%;font-size:12px;line-heig
 .po{display:flex;align-items:center;border-bottom:1px solid var(--line)}.po:last-child{border-bottom:0}
 .po button{border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .po .nm{flex:1;text-align:left;padding:9px 12px}.po.on .nm{color:var(--accent);font-weight:600}
+.wb{transform-box:fill-box;transform-origin:center;animation:wv .6s ease-in-out infinite}@keyframes wv{50%{transform:scaleY(.4)}}
 .po .pv{padding:7px 12px;color:var(--accent);display:grid;place-items:center}
 .hd{display:flex;align-items:center;justify-content:space-between}
 .gear{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px;display:grid;place-items:center;border-radius:8px}
@@ -156,7 +157,7 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 2</p>
+    <p class="hint" style="text-align:right">Ver 3</p>
     </div>
   </details>
 </main>
@@ -509,11 +510,13 @@ h3{font-size:15px;margin:18px 0 0}
       if(e<T)requestAnimationFrame(fr);else cv.remove()})(t0);
   }
   function cheer(){try{play(D.s.sndD||"tada")}catch(e){}fxRun("confetti")}
+  var DUR={bell:2.1,chime:1.6,wood:.7,bowl:3.5,marimba:1.2,beep:.7,tada:1.2,coin:.6,sparkle:.8,none:.4},
+  WAVE='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="#fff"><rect class="wb" x="7" y="8" width="2" height="8" rx="1"/><rect class="wb" x="11" y="6" width="2" height="12" rx="1" style="animation-delay:.15s"/><rect class="wb" x="15" y="8" width="2" height="8" rx="1" style="animation-delay:.3s"/></g></svg>';
   function mkPick(p){var b=$(p[0]),l=$(p[0]+"-l");
     function upd(){var v=D.s[p[1]]||p[2];if(!(v in p[3])){v=p[2];D.s[p[1]]=v}b.innerHTML="<span>"+p[3][v]+'</span><span aria-hidden="true">▾</span>';l.innerHTML="";
       Object.keys(p[3]).forEach(function(k){var r=document.createElement("div");r.className="po"+(k===v?" on":"");
         var nm=document.createElement("button");nm.className="nm";nm.textContent=p[3][k];nm.onclick=function(){D.s[p[1]]=k;touch();upd();l.hidden=true};
-        var pv=document.createElement("button");pv.className="pv";pv.setAttribute("aria-label","試聽 "+p[3][k]);pv.innerHTML=PLAY;pv.onclick=function(){try{ac()}catch(e){}p[4](k)};
+        var pv=document.createElement("button");pv.className="pv";pv.setAttribute("aria-label","試聽 "+p[3][k]);pv.innerHTML=PLAY;pv.onclick=function(){try{ac()}catch(e){}p[4](k);clearTimeout(pv._t);pv.innerHTML=WAVE;pv._t=setTimeout(function(){pv.innerHTML=PLAY},(DUR[k]||1)*1000)};
         r.append(nm,pv);l.appendChild(r)})}
     b.onclick=function(){var o=l.hidden;document.querySelectorAll(".pl").forEach(function(z){z.hidden=true});l.hidden=!o};upd();return upd}
   var PU=[["snd-f","sndF","bell",SOUNDS,play],["snd-b","sndB","chime",SOUNDS,play],["snd-d","sndD","tada",DONE,play]].map(mkPick);
