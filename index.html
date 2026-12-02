@@ -126,6 +126,7 @@ h3{font-size:15px;margin:18px 0 0}
       <label for="s-every">幾個番茄後長休息</label><input id="s-every" type="number" min="2" max="10">
       <label for="s-auto">休息結束自動開始專注</label><input id="s-auto" type="checkbox">
     </div>
+    <p class="hint">🍅×數字：選取待辦（橘框）後，每次專注倒數自然結束，該待辦就 +1，代表這件事花了幾個番茄。按「跳過」不會增加。</p>
     </div>
     <div class="pane" id="pg-set" hidden>
     <h3>Microsoft To Do 同步</h3>
@@ -224,7 +225,7 @@ h3{font-size:15px;margin:18px 0 0}
       cb.onchange=function(){setDone(t,cb.checked)};
       var tx=document.createElement("span");tx.className="t";tx.textContent=t.text;
       tx.onclick=function(){D.active=(D.active===t.id?null:t.id);touch();renderList();draw()};
-      var n=document.createElement("span");n.className="n";n.textContent=(t.pomos||0)+" 個番茄";
+      var n=document.createElement("span");n.className="n";n.textContent="🍅×"+(t.pomos||0);n.title="這件事已完成的專注次數";
       var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","刪除");
       x.onclick=function(){var mid=t.ms;ms(async function(){if(mid)await g(TP()+mid,"DELETE")});D.tasks=D.tasks.filter(function(y){return y.id!==t.id});if(D.active===t.id)D.active=null;save();renderList();draw()};
       li.append(cb,tx,n,x,hd);ul.appendChild(li);
@@ -298,7 +299,7 @@ h3{font-size:15px;margin:18px 0 0}
       if(day!==last){last=day;var s=document.createElement("div");s.className="hint";s.textContent=day;h.appendChild(s)}
       var r=document.createElement("div");r.className="hr";
       var a=document.createElement("span");a.textContent=e.text;
-      var b=document.createElement("span");b.className="n";b.textContent=e.pomos+" 個番茄";
+      var b=document.createElement("span");b.className="n";b.textContent="🍅×"+e.pomos;
       var u=document.createElement("button");u.textContent="復原";u.style.cssText="border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;text-align:right;padding:0";u.onclick=function(){var t=D.tasks.find(function(x){return x.id===e.id});if(t)setDone(t,false)};r.append(a,b,u);h.appendChild(r);
     });
   }
