@@ -51,6 +51,10 @@ li.drag{opacity:.85;border-style:dashed;position:relative;z-index:2;box-shadow:0
 .hr .n{text-align:right}
 .st{margin-top:12px}.st button{padding:6px 0}
 .pane[hidden]{display:none}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.gear{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px;display:grid;place-items:center;border-radius:8px}
+.gear[aria-expanded="true"]{color:var(--accent)}
+#cfg:not([open]){display:none}
 li .x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px}
 .empty{color:var(--muted);text-align:center;padding:16px 0}
 details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
@@ -91,13 +95,13 @@ h3{font-size:15px;margin:18px 0 0}
   <div class="count" id="count"></div>
   <div class="ctrl"><button class="btn small" id="reset-all">歸零組數</button></div>
 
-  <h2>待辦</h2>
+  <h2 class="hd">待辦<button class="gear" id="gear" aria-label="設定" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></h2>
   <div class="add"><input id="in" placeholder="新增待辦，按 Enter" autocomplete="off"><button class="btn" id="addb">新增</button></div>
   <ul id="list"></ul>
-  <details id="hist"><summary>🏆 完成紀錄</summary><div id="hl"></div></details>
+  <details id="hist"><summary>🏆 完成</summary><div id="hl"></div></details>
 
-  <details>
-    <summary>⚙️ 設定</summary>
+  <details id="cfg">
+    <summary hidden>設定</summary>
     <div class="tabs st" id="stabs" role="group" aria-label="設定分類"><button data-p="pg-snd" aria-pressed="true">鈴聲</button><button data-p="pg-time" aria-pressed="false">時間設定</button><button data-p="pg-set" aria-pressed="false">設定與備份</button></div>
     <div class="pane" id="pg-snd">
     <h3>鈴聲設定</h3>
@@ -198,6 +202,7 @@ h3{font-size:15px;margin:18px 0 0}
   $("skip").onclick=function(){
     if(D.mode==="focus"){D.round++;setMode(nb())}else setMode("focus");
   };
+  $("gear").onclick=function(){var c=$("cfg"),o=!c.open;c.open=o;$("gear").setAttribute("aria-expanded",o);if(o)c.scrollIntoView({behavior:"smooth",block:"start"})};
   document.querySelectorAll("#stabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#stabs button").forEach(function(o){o.setAttribute("aria-pressed",o===b);$(o.dataset.p).hidden=(o!==b)})}});
   document.querySelectorAll("#mt button").forEach(function(b){b.onclick=function(){view(b.dataset.m)}});
   document.addEventListener("visibilitychange",function(){if(timer)tick()});
