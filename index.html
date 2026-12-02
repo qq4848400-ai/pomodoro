@@ -216,7 +216,7 @@ h3{font-size:15px;margin:18px 0 0}
       var n=document.createElement("span");n.className="n";n.textContent=(t.pomos||0)+" 個番茄";
       var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","刪除");
       x.onclick=function(){var mid=t.ms;ms(async function(){if(mid)await g(TP()+mid,"DELETE")});D.tasks=D.tasks.filter(function(y){return y.id!==t.id});if(D.active===t.id)D.active=null;save();renderList();draw()};
-      li.append(hd,cb,tx,n,x);ul.appendChild(li);
+      li.append(cb,tx,n,x,hd);ul.appendChild(li);
     });
     save();
   }
