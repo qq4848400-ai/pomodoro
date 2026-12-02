@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#DDF0E0">
 
 <style>
+#cfg,.gear{--accent:var(--focus)}
 :root{--bg:#F5F6F2;--surface:#FFFFFF;--ink:#1E2A28;--muted:#69756F;--line:#DDE2DA;--focus:#E5472B;--short:#3E7C4F;--long:#3A5BA8;--accent:var(--focus);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A19;--surface:#1D2624;--ink:#EEF2EE;--muted:#9AA7A1;--line:#2D3835;--focus:#FF6A4D;--short:#6BBF84;--long:#7C9CE8}}
@@ -148,7 +149,7 @@ h3{font-size:15px;margin:18px 0 0}
     </div>
     <div class="pane" id="pg-set" hidden>
     <h3>Microsoft To Do 同步</h3>
-    <input class="wide" id="ms-id" placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
+    <input class="wide" id="ms-id" hidden placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
     <div class="row"><button class="btn" id="ms-in">連結 Microsoft</button><button class="btn" id="ms-sync">立即同步</button><button class="btn" id="ms-out">中斷連結</button></div>
     <div class="set"><label for="ms-list">待辦清單</label><select id="ms-list" class="sel"><option value="">（連結後載入）</option></select></div>
     <p class="hint" id="ms-st"></p>
@@ -158,7 +159,7 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 6</p>
+    <p class="hint" style="text-align:right">Ver 7</p>
     </div>
   </details>
 </main>
@@ -450,10 +451,10 @@ h3{font-size:15px;margin:18px 0 0}
     D.tasks.forEach(function(t){if(t.ms&&r.pm&&r.pm[t.ms]!=null)t.pomos=r.pm[t.ms]});
     if(Array.isArray(r.or)){var oi={};r.or.forEach(function(m,i){oi[m]=i});D.tasks=D.tasks.map(function(t,i){return [t,i]}).sort(function(a,b){var x=a[0].ms in oi?oi[a[0].ms]:1e6+a[1],y=b[0].ms in oi?oi[b[0].ms]:1e6+b[1];return x-y}).map(function(p){return p[0]})}
     var a=D.tasks.find(function(x){return x.ms&&x.ms===r.am});D.active=a?a.id:null;
-    setMode(r.mode);
+    var bt=BOOT&&!r.run;BOOT=false;setMode(bt?"focus":r.mode);
     var expired=false;
     if(r.run&&r.endAt){left=(r.endAt-Date.now())/1000;if(left<=0){left=0;expired=true}else start()}
-    else if(r.left>=0&&r.left<=total)left=r.left;
+    else if(!bt&&r.left>=0&&r.left<=total)left=r.left;
     D.u=r.u||0;applying=false;save();
     ["s-focus","s-short","s-long","s-every"].forEach(function(i){$(i).value=D.s[i.slice(2)]});
     renderList();renderHist();draw();
@@ -525,7 +526,7 @@ h3{font-size:15px;margin:18px 0 0}
   $("vol").oninput=function(){D.s.vol=$("vol").value/100};
   $("vol").onchange=function(){D.s.vol=$("vol").value/100;touch();play(D.s.sndF||"bell")};
   syncSoundUI();
-  setMode(D.mode);renderList();renderHist();if(!D.ms.tok)ready=true;
+  var BOOT=true;setMode("focus");renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
   var YP=null,YW=false;
   function yt(on){YW=on;if(YP&&YP.playVideo){try{on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
