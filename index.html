@@ -54,8 +54,8 @@ li.drag{position:relative;z-index:2;border-color:var(--accent);box-shadow:0 14px
 li{display:block;padding:0;position:relative;overflow:hidden}
 li .c{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);position:relative;z-index:1;transition:transform .2s ease;touch-action:pan-y}
 li.active{box-shadow:none}li.active .c{box-shadow:inset 3px 0 0 var(--accent)}
-li.kill .del{width:100%;justify-items:end;padding-right:26px}
-li .del{position:absolute;right:0;top:0;bottom:0;width:76px;border:0;background:#e5484d;color:#fff;display:grid;place-items:center;cursor:pointer}
+li.kill .del{background:#c9302c}li .del svg{transition:transform .15s}li.kill .del svg{transform:scale(1.25)}
+li .del{position:absolute;inset:0;border:0;background:#e5484d;color:#fff;display:grid;align-items:center;justify-items:end;padding-right:27px;transition:background .15s;cursor:pointer}
 @media (hover:none){li .x{display:none}}
 .e{filter:grayscale(1);opacity:.35}
 li .c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -158,7 +158,7 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 4</p>
+    <p class="hint" style="text-align:right">Ver 5</p>
     </div>
   </details>
 </main>
