@@ -252,10 +252,12 @@ h3{font-size:15px;margin:18px 0 0}
   var TRASH='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',PLAY='<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 7.5v9l7-4.5z" fill="#fff"/></svg>';
   function closeSw(ex){document.querySelectorAll("#list li.open").forEach(function(l){if(l===ex)return;l.classList.remove("open");l.querySelector(".c").style.transform=""})}
   document.addEventListener("pointerdown",function(e){if(!e.target.closest("#list li.open"))closeSw()});
+  var HL=null;function buzz(){try{if(navigator.vibrate){navigator.vibrate(12);return}
+    if(!HL){HL=document.createElement("label");HL.style.display="none";var i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");HL.appendChild(i);document.body.appendChild(HL)}HL.click()}catch(_){}}
   function swipe(li,c){var sx=null,sy,dx=0,on,op,lp,mouse;
-    function startDrag(){on="drag";clearTimeout(lp);closeSw();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}dragStart({clientY:sy,preventDefault:function(){}},li)}
+    function startDrag(){on="drag";clearTimeout(lp);closeSw();buzz();dragStart({clientY:sy,preventDefault:function(){}},li)}
     c.addEventListener("pointerdown",function(e){if(e.target.closest("input,button"))return;sx=e.clientX;sy=e.clientY;on=null;dx=0;op=li.classList.contains("open");mouse=e.pointerType==="mouse";
-      if(!mouse&&!op)lp=setTimeout(startDrag,350)});
+      if(!mouse&&!op)lp=setTimeout(startDrag,400)});
     c.addEventListener("pointermove",function(e){if(sx==null||on==="drag")return;var x=e.clientX-sx,y=e.clientY-sy;
       if(on===null){if(mouse){if(Math.abs(y)>5)startDrag();return}
         if(Math.abs(x)>8||Math.abs(y)>8){clearTimeout(lp);if(Math.abs(x)>Math.abs(y)){on=true;closeSw(li);c.style.transition="none"}else on=false}}
@@ -271,14 +273,14 @@ h3{font-size:15px;margin:18px 0 0}
       var o=[].slice.call(ul.children).filter(function(c){return c!==li&&c.tagName==="LI"});
       var nxt=o.find(function(c){return y<ut+c.offsetTop+c.offsetHeight/2})||null;
       if(li.nextElementSibling!==nxt){
-        var f=o.map(function(c){return c.offsetTop});ul.insertBefore(li,nxt);
+        var f=o.map(function(c){return c.offsetTop});ul.insertBefore(li,nxt);buzz();
         o.forEach(function(c,k){var d=f[k]-c.offsetTop;if(!d)return;c.style.transition="none";c.style.transform="translateY("+d+"px)";c.offsetHeight;c.style.transition="transform .2s ease";c.style.transform=""})}
       li.style.transform="translateY("+(y-sy-(li.offsetTop-top0))+"px)"}
-    function up(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);document.removeEventListener("touchmove",nt);
+    var done=false;function up(){if(done)return;done=true;document.removeEventListener("touchend",up);document.removeEventListener("touchcancel",up);document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);document.removeEventListener("touchmove",nt);
       li.style.transition="transform .2s ease";li.style.transform="";setTimeout(function(){li.classList.remove("drag");li.style.transition=""},200);
       var ids=[].slice.call(ul.children).map(function(c){return c.dataset.id}),m={};D.tasks.forEach(function(t){m[t.id]=t});
-      var nt=ids.filter(function(i){return m[i]}).map(function(i){return m[i]});D.tasks.forEach(function(t){if(nt.indexOf(t)<0)nt.push(t)});D.tasks=nt;touch();save()}
-    document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+      var arr=ids.filter(function(i){return m[i]}).map(function(i){return m[i]});D.tasks.forEach(function(t){if(arr.indexOf(t)<0)arr.push(t)});D.tasks=arr;touch();save()}
+    document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);document.addEventListener("touchend",up);document.addEventListener("touchcancel",up);
   }
   function add(){
     var v=$("in").value.trim();if(!v)return;
