@@ -304,7 +304,7 @@ h3{font-size:15px;margin:18px 0 0}
   };
 
   D.ms=D.ms||{};
-  var TODAY="今天",SN="番茄鐘同步資料（請勿刪除）",pt=null,applying=false,ready=false,pn=0;
+  var TODAY="🍅 番茄鐘",isT=function(x){return (x.displayName||"").replace(/\s/g,"")==="🍅番茄鐘"},SN="番茄鐘同步資料（請勿刪除）",pt=null,applying=false,ready=false,pn=0;
   var DEFAULT_CLIENT_ID="c3d2a158-6df4-4040-8397-3e335a5dfae7";
   if(!D.ms.id&&DEFAULT_CLIENT_ID)D.ms.id=DEFAULT_CLIENT_ID;
   var RU=location.origin+location.pathname,AUTH="https://login.microsoftonline.com/common/oauth2/v2.0/",SC="Tasks.ReadWrite offline_access";
@@ -351,13 +351,13 @@ h3{font-size:15px;margin:18px 0 0}
     if(!D.ms.tok)return;setSt("同步中…");
     try{
       if(!D.ms.list||!listsLoaded){var l=(await g("/me/todo/lists")).value;listsLoaded=true;
-        if(!D.ms.today){
-          var td=l.find(function(x){return x.displayName===TODAY});
+        if(!D.ms.tomato){
+          var td=l.find(isT);
           if(!td){td=await g("/me/todo/lists","POST",{displayName:TODAY});l.push(td)}
           if(D.ms.list!==td.id){D.ms.list=td.id;D.ms.stid=null;D.tasks=D.tasks.filter(function(t){return !t.ms})}
-          D.ms.today=true;save();
+          D.ms.tomato=true;save();
         }
-        if(!D.ms.list||!l.some(function(x){return x.id===D.ms.list})){D.ms.list=((l.find(function(x){return x.displayName===TODAY}))||l.find(function(x){return x.wellknownListName==="defaultList"})||l[0]).id;D.ms.stid=null}
+        if(!D.ms.list||!l.some(function(x){return x.id===D.ms.list})){D.ms.list=((l.find(isT))||l.find(function(x){return x.wellknownListName==="defaultList"})||l[0]).id;D.ms.stid=null}
         fillLists(l)}
       var rs=(await g("/me/todo/lists/"+D.ms.list+"/tasks?$top=100")).value,map={},keep=[];
       rs.forEach(function(r){map[r.id]=r});
