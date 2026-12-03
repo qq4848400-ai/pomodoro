@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>番茄鐘</title>
 <link rel="manifest" href="manifest.json">
@@ -93,6 +94,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .wide{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
 .ed{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;outline:none!important;caret-color:var(--accent)}
 .cf{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;animation:cfi .15s}.cf[hidden]{display:none}.cfb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.cft{font-weight:700;font-size:17px}.cfb p{color:var(--muted);font-size:14px;margin:8px 0 18px}.cfr{display:flex;gap:10px}.cfr .btn{flex:1}.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:14px;padding:12px 20px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:tsi .3s;transition:opacity .4s}.tst.out{opacity:0}@keyframes tsi{from{opacity:0;transform:translate(-50%,16px)}}#ms-in.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}@keyframes cfi{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.prog{transition:none}}
@@ -160,7 +162,7 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 15　2026/12/3 09:57</p>
+    <p class="hint" style="text-align:right">Ver 16　2026/12/3 10:01</p>
     </div>
   </details>
 </main>
@@ -229,7 +231,7 @@ h3{font-size:15px;margin:18px 0 0}
       if(D.s.auto)start();
     }
   }
-  $("go").onclick=function(){try{ac()}catch(e){}if(V){setMode(V);start();return}timer?(stop(),draw(),touch()):start()};
+  $("go").onclick=function(){try{ac()}catch(e){}if(V){setMode(V);start();return}timer?(stop(),D.run={m:D.mode,l:left},save(),draw(),touch()):start()};
   $("reset").onclick=function(){setMode(V||D.mode)};
   $("reset-all").onclick=function(){$("cf").hidden=false};$("cf-no").onclick=function(){$("cf").hidden=true};$("cf").onclick=function(e){if(e.target.id==="cf")$("cf").hidden=true};$("cf-ok").onclick=function(){$("cf").hidden=true;D.round=0;D.days[dk()]=0;setMode("focus")};
   $("skip").onclick=function(){
@@ -462,7 +464,7 @@ h3{font-size:15px;margin:18px 0 0}
     D.tasks.forEach(function(t){if(t.ms&&r.pm&&r.pm[t.ms]!=null)t.pomos=r.pm[t.ms]});
     if(Array.isArray(r.or)){var oi={};r.or.forEach(function(m,i){oi[m]=i});D.tasks=D.tasks.map(function(t,i){return [t,i]}).sort(function(a,b){var x=a[0].ms in oi?oi[a[0].ms]:1e6+a[1],y=b[0].ms in oi?oi[b[0].ms]:1e6+b[1];return x-y}).map(function(p){return p[0]})}
     var a=D.tasks.find(function(x){return x.ms&&x.ms===r.am});D.active=a?a.id:null;
-    var bt=BOOT&&!r.run;BOOT=false;setMode(bt?"focus":r.mode);
+    var bt=BOOT&&!r.run&&!(r.left>0&&r.left<mins(r.mode));BOOT=false;setMode(bt?"focus":r.mode);
     var expired=false;
     if(r.run&&r.endAt){left=(r.endAt-Date.now())/1000;if(left<=0){left=0;expired=true}else start()}
     else if(!bt&&r.left>=0&&r.left<=total)left=r.left;
@@ -537,7 +539,7 @@ h3{font-size:15px;margin:18px 0 0}
   $("vol").oninput=function(){D.s.vol=$("vol").value/100};
   $("vol").onchange=function(){D.s.vol=$("vol").value/100;touch();play(D.s.sndF||"bell")};
   syncSoundUI();
-  var BOOT=true,R0=D.run,ok0=R0&&R0.e>Date.now()+1000;setMode(ok0?R0.m:"focus");if(ok0){left=(R0.e-Date.now())/1000;start()}renderList();renderHist();if(!D.ms.tok)ready=true;
+  var BOOT=true,R0=D.run,ok0=R0&&R0.e>Date.now()+1000,pz0=R0&&R0.l>0&&!R0.e;setMode(ok0||pz0?R0.m:"focus");if(ok0){left=(R0.e-Date.now())/1000;start()}else if(pz0){left=Math.min(R0.l,total);D.run=R0;save();draw()}renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
   var YP=null,YW=false;
   function yt(on){YW=on;if(YP&&YP.playVideo){try{on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
