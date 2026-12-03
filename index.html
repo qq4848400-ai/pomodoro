@@ -94,7 +94,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
 .ed{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;outline:none!important;caret-color:var(--accent)}
-.cf{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;animation:cfi .15s}.cf[hidden]{display:none}.cfb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.cft{font-weight:700;font-size:17px}.cfb p{color:var(--muted);font-size:14px;margin:8px 0 18px}.cfr{display:flex;gap:10px}.cfr .btn{flex:1}#ms-in.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}@keyframes cfi{from{opacity:0}}
+.cf{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;animation:cfi .15s}.cf[hidden]{display:none}.cfb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.cft{font-weight:700;font-size:17px}.cfb p{color:var(--muted);font-size:14px;margin:8px 0 18px}.cfr{display:flex;gap:10px}.cfr .btn{flex:1}.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:14px;padding:12px 20px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:tsi .3s;transition:opacity .4s}.tst.out{opacity:0}@keyframes tsi{from{opacity:0;transform:translate(-50%,16px)}}#ms-in.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}@keyframes cfi{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.prog{transition:none}}
 </style>
 </head>
@@ -160,7 +160,7 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 13　2026/12/3 09:45</p>
+    <p class="hint" style="text-align:right">Ver 14　2026/12/3 09:50</p>
     </div>
   </details>
 </main>
@@ -208,8 +208,9 @@ h3{font-size:15px;margin:18px 0 0}
   }
   var NV=false;function myV(){var m=document.body.innerHTML.match(/Ver (\d+)　/);return m?+m[1]:0}
   function chkV(){if(NV){tryUp();return}fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/Ver (\d+)　/);if(m&&+m[1]>myV()){NV=true;tryUp()}}).catch(function(){})}
-  function tryUp(){if(timer||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT")return;save();location.reload()}
-  setInterval(chkV,300000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});window.addEventListener("focus",chkV);setInterval(function(){if(NV)tryUp()},20000);
+  function tryUp(){if(timer||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT"&&document.activeElement.value)return;save();try{localStorage.setItem("pomo-upd",myV())}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
+  setInterval(chkV,60000);if(/[?&]u=/.test(location.search))history.replaceState(null,"",location.pathname);
+  setTimeout(chkV,5000);(function(){var nv=myV(),o=+localStorage.getItem("pomo-upd")||+localStorage.getItem("pomo-ver")||0;try{localStorage.removeItem("pomo-upd");localStorage.setItem("pomo-ver",nv)}catch(e){}if(!o)return;if(nv<=o)return;var d=document.createElement("div");d.className="tst";d.textContent="🍅 已更新到 Ver "+nv;document.body.appendChild(d);setTimeout(function(){d.classList.add("out")},3500);setTimeout(function(){d.remove()},4000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});window.addEventListener("focus",chkV);setInterval(function(){if(NV)tryUp()},20000);
   function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);yt(D.mode==="focus");draw();touch()}
   function stop(){if(timer){clearInterval(timer);timer=null}endAt=null;yt(false)}
   function beep(){
