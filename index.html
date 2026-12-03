@@ -180,7 +180,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 31　2026/12/3 12:49</p>
+    <p class="hint" style="text-align:right">Ver 32　2026/12/3 12:53</p>
     </div>
   </details>
 </main>
@@ -222,19 +222,20 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     $("round").textContent="第 "+cyc+" 輪　"+"🍅".repeat(f)+"◌".repeat(e-f);
   }
   var PW=null;if(window.documentPictureInPicture)$("pip").hidden=false;
-  $("pip").onclick=async function(){if(PW){PW.close();return}var pz={};try{pz=JSON.parse(localStorage.getItem("pomo-pip"))||{}}catch(e){}try{PW=await documentPictureInPicture.requestWindow({width:pz.w||240,height:pz.h||240})}catch(e){return}try{if(pz.x!=null)PW.moveTo(pz.x,pz.y)}catch(e){}
+  $("pip").onclick=async function(){if(PW){PW.close();return}var pz={};try{pz=JSON.parse(localStorage.getItem("pomo-pip"))||{}}catch(e){}PZ=pz.w||240;try{PW=await documentPictureInPicture.requestWindow({width:PZ,height:PZ})}catch(e){return}
     var cs=getComputedStyle(document.documentElement),v=function(n){return cs.getPropertyValue(n)};var d=PW.document;
     d.head.innerHTML='<style>html,body{margin:0;height:100%;overflow:hidden}body{display:grid;place-items:center;background:'+v("--bg")+';color:'+v("--ink")+';font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}#pr{position:relative;width:94vmin;height:94vmin}#pr svg{width:100%;height:100%;transform:rotate(-90deg)}#pr circle{fill:none;stroke-width:8}#pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.5vmin}#pm{font-size:7vmin;font-weight:700}#pt{font-size:22vmin;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}#pk{font-size:7vmin;font-weight:700;max-width:74vmin;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-all}#pg{border:0;border-radius:999px;color:#fff;font:inherit;font-size:6vmin;padding:1vmin 5vmin;cursor:pointer;margin-top:1vmin}</style>';
     d.body.innerHTML='<div id="pr"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke="'+v("--line")+'"/><circle id="pp" cx="60" cy="60" r="54" stroke-linecap="round" style="transition:stroke-dashoffset .3s linear"/></svg><div id="pc"><div id="pm"></div><div id="pt"></div><div id="pk"></div><button id="pg"></button></div></div>';
-    d.getElementById("pg").onclick=function(){$("go").click()};PW.addEventListener("pagehide",function(){pipSv();PW=null;unmin()});PW.addEventListener("resize",function(){pipSq();pipUp();pipSv()});PL=[PW.innerWidth,PW.innerHeight];if(!PI)PI=setInterval(function(){if(PW)pipSv()},2000);pipUp();mini()};
+    d.getElementById("pg").onclick=function(){$("go").click()};PW.addEventListener("pagehide",function(){pipSv();PW=null;unmin()});PW.addEventListener("resize",function(){pipUp();pipSv()});PL=[PW.innerWidth,PW.innerHeight];d.addEventListener("pointerdown",pipSq,true);pipUp();mini()};
   var WB=null;
   async function mini(){try{if(window.minimize){await window.minimize();WB="m";return}}catch(e){}
     try{var b={x:screenX,y:screenY,w:outerWidth,h:outerHeight};resizeTo(1,1);moveTo(screen.availLeft+screen.availWidth,screen.availTop+screen.availHeight);if(outerWidth<b.w)WB=b}catch(e){}
     setTimeout(function(){if(WB)return;var h=document.createElement("div");h.className="tsb";h.innerHTML='<div class="tst" style="font-size:16px;text-align:center">小視窗已開啟<br><span style="font-weight:400;color:var(--muted)">按 Win + ↓ 可把這個大視窗縮小</span></div>';document.body.appendChild(h);var cl=function(){h.classList.add("out");setTimeout(function(){h.remove()},400)};h.onclick=cl;setTimeout(cl,2500)},300)}
   function unmin(){var b=WB;WB=null;if(!b)return;try{if(b==="m"){window.restore&&window.restore();return}resizeTo(b.w,b.h);moveTo(b.x,b.y)}catch(e){}}
-  var PI=0,PL=null,PS=false;
-  function pipSq(){if(!PW||PS)return;var w=PW.innerWidth,h=PW.innerHeight;if(Math.abs(w-h)<3){PL=[w,h];return}var z=Math.abs(w-PL[0])>=Math.abs(h-PL[1])?w:h;PS=true;try{PW.resizeTo(z+PW.outerWidth-w,z+PW.outerHeight-h)}catch(e){}PL=[z,z];setTimeout(function(){PS=false},60)}
-  function pipSv(){if(!PW)return;try{localStorage.setItem("pomo-pip",JSON.stringify({w:PW.innerWidth,h:PW.innerHeight,x:PW.screenX,y:PW.screenY}))}catch(e){}}
+  var PL=null;
+  var PZ=240;
+  function pipSq(){if(!PW)return;var w=PW.innerWidth,h=PW.innerHeight;if(Math.abs(w-PZ)<3&&Math.abs(h-PZ)<3)return;try{PW.resizeTo(PZ+PW.outerWidth-w,PZ+PW.outerHeight-h)}catch(e){}}
+  function pipSv(){if(!PW)return;var w=PW.innerWidth,h=PW.innerHeight;if(Math.abs(w-h)<3){PZ=w}else{PZ=Math.abs(w-PL[0])>=Math.abs(h-PL[1])?w:h}PL=[w,h];try{localStorage.setItem("pomo-pip",JSON.stringify({w:PZ}))}catch(e){}}
   function pipUp(){if(!PW)return;var d=PW.document,cs=getComputedStyle(document.documentElement),m=V||D.mode,col=cs.getPropertyValue(COL[m]),t=D.tasks.find(function(x){return x.id===D.active});
     d.getElementById("pm").textContent=NAMES[m];d.getElementById("pm").style.color=col;d.getElementById("pt").textContent=$("clock").textContent;
     var k=d.getElementById("pk"),kt=t?t.text:"";k.hidden=!t;if(k.textContent!==kt||k.dataset.w!==String(PW.innerWidth+"x"+PW.innerHeight)){k.textContent=kt;k.dataset.w=PW.innerWidth+"x"+PW.innerHeight;k.style.whiteSpace="nowrap";for(var f=7;f>=4.5;f-=.5){k.style.fontSize=f+"vmin";if(k.scrollWidth<=k.clientWidth)break}if(k.scrollWidth>k.clientWidth){k.style.whiteSpace="";k.style.fontSize="5.5vmin"}}var g=d.getElementById("pg");g.textContent=$("go").textContent;g.style.background=col;
