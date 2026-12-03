@@ -43,7 +43,7 @@ ul{list-style:none;margin:12px 0 0;padding:0}
 li{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 li.active{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 li.done .t{text-decoration:line-through;color:var(--muted)}
-li input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+li input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--muted);border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:all .15s}li input[type=checkbox]:hover{opacity:1;border-color:var(--accent)}li input[type=checkbox]:checked{opacity:1;background:var(--accent);border-color:var(--accent)}li input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .t{flex:1;cursor:pointer;word-break:break-word}
 .n{color:var(--muted);font-size:13px;white-space:nowrap}
 li .h{cursor:grab;color:var(--muted);touch-action:none;user-select:none;-webkit-user-select:none;padding:0 2px;font-size:18px;line-height:1}
@@ -160,12 +160,12 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 11　2026/12/3 09:32</p>
+    <p class="hint" style="text-align:right">Ver 12　2026/12/3 09:36</p>
     </div>
   </details>
 </main>
 
-<div id="cf" class="cf" hidden><div class="cfb"><div class="cft">🍅 歸零組數</div><p>要把輪數與今天完成的番茄數歸零嗎？<br>完成紀錄不會被刪除。</p><div class="cfr"><button class="btn" id="cf-no">取消</button><button class="btn main" id="cf-ok">歸零</button></div></div></div>
+<div id="cf" class="cf" hidden><div class="cfb"><div class="cft">🍅 歸零組數</div><p>要把輪數與今天完成的番茄數歸零嗎？<br>完成紀錄不會被刪除。</p><div class="cfr"><button class="btn main" id="cf-ok">歸零</button><button class="btn" id="cf-no">取消</button></div></div></div>
 <script>
 (function(){
   var KEY="pomo-v1";
@@ -206,6 +206,10 @@ h3{font-size:15px;margin:18px 0 0}
     if(left<=0){left=0;finish();return}
     draw();
   }
+  var NV=false;function myV(){var m=document.body.innerHTML.match(/Ver (\d+)　/);return m?+m[1]:0}
+  function chkV(){if(NV){tryUp();return}fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/Ver (\d+)　/);if(m&&+m[1]>myV()){NV=true;tryUp()}}).catch(function(){})}
+  function tryUp(){if(timer||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT")return;save();location.reload()}
+  setInterval(chkV,300000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});window.addEventListener("focus",chkV);setInterval(function(){if(NV)tryUp()},20000);
   function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);yt(D.mode==="focus");draw();touch()}
   function stop(){if(timer){clearInterval(timer);timer=null}endAt=null;yt(false)}
   function beep(){
