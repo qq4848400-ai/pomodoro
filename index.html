@@ -180,7 +180,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 32　2026/12/3 12:53</p>
+    <p class="hint" style="text-align:right">Ver 33　2026/12/3 14:55</p>
     </div>
   </details>
 </main>
@@ -219,7 +219,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     $("cur").textContent=t?t.text:"尚未選擇待辦";$("cur").className=t?"":"no";
     $("count").textContent="今天完成 "+(D.days[dk()]||0)+" 個番茄";
     var e=D.s.every,n=D.round,full=(D.mode==="long"&&n>0&&n%e===0),cyc=full?n/e:Math.floor(n/e)+1,f=full?e:n%e;
-    $("round").textContent="第 "+cyc+" 輪　"+"🍅".repeat(f)+"◌".repeat(e-f);
+    var rh=D.rhs||[],o="";for(var i=1;i<=e;i++){var ix=(cyc-1)*e+i;o+=i>f?"◌":(rh.indexOf(ix)>=0?TM(.5):"🍅")}$("round").innerHTML="第 "+cyc+" 輪　"+o;
   }
   var PW=null;if(window.documentPictureInPicture)$("pip").hidden=false;
   $("pip").onclick=async function(){if(PW){PW.close();return}var pz={};try{pz=JSON.parse(localStorage.getItem("pomo-pip"))||{}}catch(e){}PZ=pz.w||240;try{PW=await documentPictureInPicture.requestWindow({width:PZ,height:PZ})}catch(e){return}
@@ -261,19 +261,19 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     var ea=endAt||Date.now(),tt=D.tasks.find(function(x){return x.id===D.active});(D.lg=D.lg||[]).unshift({s:ea-total*1000,e:ea,m:D.mode,x:D.mode==="focus"&&tt?tt.text:""});if(D.lg.length>1500)D.lg.length=1500;
     stop();beep();
     if(D.mode==="focus"){
-      D.days[dk()]=(D.days[dk()]||0)+1;D.round++;
+      D.days[dk()]=(D.days[dk()]||0)+1;D.round++;D.rhs=(D.rhs||[]).filter(function(x){return x>D.round-30});D.rhs.push(D.round);
       var t=D.tasks.find(function(x){return x.id===D.active});if(t){t.pomos=Math.floor(t.pomos||0)+.5;D.hp=t.id}
       renderList();
       setMode(nb());
     }else{
-      var h=D.tasks.find(function(x){return x.id===D.hp})||D.tasks.find(function(x){return x.id===D.active});if(h&&h.pomos%1){h.pomos=Math.ceil(h.pomos);renderList()}D.hp=null;
+      var h=D.tasks.find(function(x){return x.id===D.hp})||D.tasks.find(function(x){return x.id===D.active});if(h&&h.pomos%1){h.pomos=Math.ceil(h.pomos);renderList()}D.hp=null;if(D.rhs)D.rhs=D.rhs.filter(function(x){return x!==D.round});
       setMode("focus");
       if(D.s.auto)start();
     }
   }
   $("go").onclick=function(){try{ac()}catch(e){}if(V){setMode(V);start();return}timer?(stop(),D.run={m:D.mode,l:left},save(),draw(),touch()):start()};
   $("reset").onclick=function(){setMode(V||D.mode)};
-  $("reset-all").onclick=function(){$("cf").hidden=false};$("cf-no").onclick=function(){$("cf").hidden=true};$("cf").onclick=function(e){if(e.target.id==="cf")$("cf").hidden=true};$("cf-ok").onclick=function(){$("cf").hidden=true;D.round=0;D.days[dk()]=0;setMode("focus")};
+  $("reset-all").onclick=function(){$("cf").hidden=false};$("cf-no").onclick=function(){$("cf").hidden=true};$("cf").onclick=function(e){if(e.target.id==="cf")$("cf").hidden=true};$("cf-ok").onclick=function(){$("cf").hidden=true;D.round=0;D.rhs=[];D.days[dk()]=0;setMode("focus")};
   $("skip").onclick=function(){
     if(D.mode==="focus"){D.round++;setMode(nb())}else setMode("focus");
   };
@@ -495,7 +495,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     var a=D.tasks.find(function(x){return x.id===D.active}),pm={},dy={};
     D.tasks.forEach(function(t){if(t.ms)pm[t.ms]=t.pomos||0});
     Object.keys(D.days).slice(-30).forEach(function(k){dy[k]=D.days[k]});
-    return {u:D.u||0,mode:D.mode,run:!!timer,endAt:timer?endAt:null,left:Math.round(left),round:D.round,days:dy,hist:D.hist.slice(0,60),lg:(D.lg||[]).slice(0,400),s:D.s,am:a&&a.ms?a.ms:null,pm:pm,or:D.tasks.filter(function(t){return t.ms}).map(function(t){return t.ms})};
+    return {u:D.u||0,mode:D.mode,run:!!timer,endAt:timer?endAt:null,left:Math.round(left),round:D.round,rh:D.rhs||[],days:dy,hist:D.hist.slice(0,60),lg:(D.lg||[]).slice(0,400),s:D.s,am:a&&a.ms?a.ms:null,pm:pm,or:D.tasks.filter(function(t){return t.ms}).map(function(t){return t.ms})};
   }
   function body(){return {body:{content:JSON.stringify(snap()),contentType:"text"}}}
   function pushSoon(){if(!D.ms.tok||!D.ms.list)return;clearTimeout(pt);pt=setTimeout(pushState,700)}
@@ -520,7 +520,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       var dd=Object.assign({},D.days);Object.keys(r.days||{}).forEach(function(k){dd[k]=Math.max(dd[k]||0,r.days[k])});D.days=dd;
     }else{D.hist=r.hist||[];D.days=r.days||{}}
     if(r.lg){var lm={};(D.lg||[]).concat(r.lg).forEach(function(x){lm[x.s]=x});D.lg=Object.keys(lm).map(function(k){return lm[k]}).sort(function(a,b){return b.s-a.s}).slice(0,1500)}
-    D.round=r.round||0;D.s=Object.assign(D.s,r.s||{});
+    D.round=r.round||0;D.rhs=r.rh||[];D.s=Object.assign(D.s,r.s||{});
     D.tasks.forEach(function(t){if(t.ms&&r.pm&&r.pm[t.ms]!=null)t.pomos=r.pm[t.ms]});
     if(Array.isArray(r.or)){var oi={};r.or.forEach(function(m,i){oi[m]=i});D.tasks=D.tasks.map(function(t,i){return [t,i]}).sort(function(a,b){var x=a[0].ms in oi?oi[a[0].ms]:1e6+a[1],y=b[0].ms in oi?oi[b[0].ms]:1e6+b[1];return x-y}).map(function(p){return p[0]})}
     var a=D.tasks.find(function(x){return x.ms&&x.ms===r.am});D.active=a?a.id:null;
