@@ -43,7 +43,7 @@ ul{list-style:none;margin:12px 0 0;padding:0}
 li{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 li.active{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 li.done .t{text-decoration:line-through;color:var(--muted)}
-li input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--muted);border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:all .15s}li input[type=checkbox]:hover{opacity:1;border-color:var(--accent)}li input[type=checkbox]:checked{opacity:1;background:var(--accent);border-color:var(--accent)}li input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+li input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--muted);border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.6;transition:all .15s}li input[type=checkbox]:hover{opacity:1;border-color:var(--accent)}li input[type=checkbox]:checked{opacity:1;background:var(--accent);border-color:var(--accent)}li input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .t{flex:1;cursor:pointer;word-break:break-word}
 .n{color:var(--muted);font-size:13px;white-space:nowrap}
 li .h{cursor:grab;color:var(--muted);touch-action:none;user-select:none;-webkit-user-select:none;padding:0 2px;font-size:18px;line-height:1}
@@ -78,7 +78,7 @@ main{position:relative}
 .top{display:flex;align-items:center;gap:8px}.top .tabs{flex:1}
 #cfg{position:absolute;top:64px;left:16px;right:16px;margin:0;z-index:10;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;max-height:75vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:dd .18s ease-out;transform-origin:top right}
 @keyframes dd{from{opacity:0;transform:translateY(-8px) scale(.98)}}
-li .x{border:0;background:none;color:var(--muted);font-size:30px;line-height:1;cursor:pointer;padding:0 4px}
+li .x{border:0;background:none;color:var(--muted);font-size:34px;line-height:1;min-width:44px;min-height:44px;cursor:pointer;padding:0 4px}
 .empty{color:var(--muted);text-align:center;padding:16px 0}
 details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;color:var(--muted)}
@@ -160,7 +160,7 @@ h3{font-size:15px;margin:18px 0 0}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 12　2026/12/3 09:36</p>
+    <p class="hint" style="text-align:right">Ver 13　2026/12/3 09:45</p>
     </div>
   </details>
 </main>
@@ -241,8 +241,8 @@ h3{font-size:15px;margin:18px 0 0}
   document.addEventListener("visibilitychange",function(){if(timer)tick()});
 
   var DRAG=false,RL=false,EDIT=false,LT=null;
-  function editT(t){var li=$("list").querySelector('li[data-id="'+t.id+'"]');if(!li)return;var tx=li.querySelector(".t"),inp=document.createElement("input"),dn=false;inp.className="ed";inp.value=t.text;tx.replaceWith(inp);EDIT=true;inp.focus();inp.select();
-    function fin(ok){if(dn)return;dn=true;EDIT=false;var v=inp.value.trim();if(ok&&v&&v!==t.text){t.text=v;t.mod=Date.now();var mid=t.ms;if(mid)ms(async function(){await g(TP()+mid,"PATCH",{title:v})});save();touch()}renderList();draw()}
+  function editT(t){var li=$("list").querySelector('li[data-id="'+t.id+'"]');if(!li)return;var tx=li.querySelector(".t"),inp=document.createElement("input"),dn=false;inp.className="ed";inp.value=t.text;tx.replaceWith(inp);EDIT=true;inp.focus();inp.select();document.body.style.paddingBottom="60vh";var sc=function(){inp.scrollIntoView({block:"center",behavior:"smooth"})};setTimeout(sc,350);if(window.visualViewport)visualViewport.addEventListener("resize",sc);
+    function fin(ok){if(dn)return;dn=true;EDIT=false;document.body.style.paddingBottom="";if(window.visualViewport)visualViewport.removeEventListener("resize",sc);var v=inp.value.trim();if(ok&&v&&v!==t.text){t.text=v;t.mod=Date.now();var mid=t.ms;if(mid)ms(async function(){await g(TP()+mid,"PATCH",{title:v})});save();touch()}renderList();draw()}
     inp.onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();fin(true)}else if(e.key==="Escape")fin(false)};inp.onblur=function(){fin(true)}}
   function renderList(){
     if(DRAG||EDIT){RL=true;return}
@@ -333,7 +333,7 @@ h3{font-size:15px;margin:18px 0 0}
   if(!D.ms.id&&DEFAULT_CLIENT_ID)D.ms.id=DEFAULT_CLIENT_ID;
   var RU=location.origin+location.pathname,AUTH="https://login.microsoftonline.com/common/oauth2/v2.0/",SC="Tasks.ReadWrite offline_access";
   function setSt(s){$("ms-st").textContent=s;msB()}
-  function msB(){var b=$("ms-in"),on=!!D.ms.tok;b.classList.toggle("on",on);b.textContent=on?"✓ 已連結 Microsoft":"連結 Microsoft"}setTimeout(msB,0);
+  function msB(){var b=$("ms-in"),on=!!D.ms.tok;b.classList.toggle("on",on);b.textContent=on?"已連結 Microsoft":"連結 Microsoft"}setTimeout(msB,0);
   function TP(){return "/me/todo/lists/"+D.ms.list+"/tasks/"}
   function ms(fn){if(D.ms.tok&&D.ms.list)fn().catch(function(){setSt("同步失敗，請按「立即同步」重試")})}
   function setDone(t,v,np){
