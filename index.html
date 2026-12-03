@@ -179,7 +179,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 27　2026/12/3 12:32</p>
+    <p class="hint" style="text-align:right">Ver 28　2026/12/3 12:33</p>
     </div>
   </details>
 </main>
@@ -225,7 +225,11 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     var cs=getComputedStyle(document.documentElement),v=function(n){return cs.getPropertyValue(n)};var d=PW.document;
     d.head.innerHTML='<style>html,body{margin:0;height:100%;overflow:hidden}body{display:grid;place-items:center;background:'+v("--bg")+';color:'+v("--ink")+';font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}#pr{position:relative;width:94vmin;height:94vmin}#pr svg{width:100%;height:100%;transform:rotate(-90deg)}#pr circle{fill:none;stroke-width:8}#pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.5vmin}#pm{font-size:7vmin;font-weight:700}#pt{font-size:22vmin;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}#pk{font-size:7vmin;font-weight:700;max-width:62vmin;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-all}#pg{border:0;border-radius:999px;color:#fff;font:inherit;font-size:6vmin;padding:1vmin 5vmin;cursor:pointer;margin-top:1vmin}</style>';
     d.body.innerHTML='<div id="pr"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke="'+v("--line")+'"/><circle id="pp" cx="60" cy="60" r="54" stroke-linecap="round" style="transition:stroke-dashoffset .3s linear"/></svg><div id="pc"><div id="pm"></div><div id="pt"></div><div id="pk"></div><button id="pg"></button></div></div>';
-    d.getElementById("pg").onclick=function(){$("go").click()};PW.addEventListener("pagehide",function(){PW=null});pipUp()};
+    d.getElementById("pg").onclick=function(){$("go").click()};PW.addEventListener("pagehide",function(){PW=null;unmin()});pipUp();mini()};
+  var WB=null;
+  async function mini(){try{if(window.minimize){await window.minimize();WB="m";return}}catch(e){}
+    try{var b={x:screenX,y:screenY,w:outerWidth,h:outerHeight};resizeTo(1,1);moveTo(screen.availLeft+screen.availWidth,screen.availTop+screen.availHeight);if(outerWidth<b.w)WB=b}catch(e){}}
+  function unmin(){var b=WB;WB=null;if(!b)return;try{if(b==="m"){window.restore&&window.restore();return}resizeTo(b.w,b.h);moveTo(b.x,b.y)}catch(e){}}
   function pipUp(){if(!PW)return;var d=PW.document,cs=getComputedStyle(document.documentElement),m=V||D.mode,col=cs.getPropertyValue(COL[m]),t=D.tasks.find(function(x){return x.id===D.active});
     d.getElementById("pm").textContent=NAMES[m];d.getElementById("pm").style.color=col;d.getElementById("pt").textContent=$("clock").textContent;
     var k=d.getElementById("pk");k.textContent=t?t.text:"";k.hidden=!t;var g=d.getElementById("pg");g.textContent=$("go").textContent;g.style.background=col;
