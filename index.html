@@ -162,7 +162,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 16　2026/12/3 10:01</p>
+    <p class="hint" style="text-align:right">Ver 17　2026/12/3 10:09</p>
     </div>
   </details>
 </main>
@@ -210,7 +210,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   }
   var NV=false;function myV(){var m=document.body.innerHTML.match(/Ver (\d+)　/);return m?+m[1]:0}
   function chkV(){if(NV){tryUp();return}fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/Ver (\d+)　/);if(m&&+m[1]>myV()){NV=true;tryUp()}}).catch(function(){})}
-  function tryUp(){if(timer||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT"&&document.activeElement.value)return;save();try{localStorage.setItem("pomo-upd",myV())}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
+  function tryUp(){if(timer||left<total||D.run||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT"&&document.activeElement.value)return;save();try{localStorage.setItem("pomo-upd",myV())}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
   setInterval(chkV,60000);if(/[?&]u=/.test(location.search))history.replaceState(null,"",location.pathname);
   setTimeout(chkV,5000);(function(){var nv=myV(),o=+localStorage.getItem("pomo-upd")||+localStorage.getItem("pomo-ver")||0;try{localStorage.removeItem("pomo-upd");localStorage.setItem("pomo-ver",nv)}catch(e){}if(!o)return;if(nv<=o)return;var d=document.createElement("div");d.className="tst";d.textContent="🍅 已更新到 Ver "+nv;document.body.appendChild(d);setTimeout(function(){d.classList.add("out")},3500);setTimeout(function(){d.remove()},4000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});window.addEventListener("focus",chkV);setInterval(function(){if(NV)tryUp()},20000);
   function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);D.run={m:D.mode,e:endAt};save();yt(D.mode==="focus");draw();touch()}
