@@ -162,7 +162,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 17　2026/12/3 10:09</p>
+    <p class="hint" style="text-align:right">Ver 18　2026/12/3 10:10</p>
     </div>
   </details>
 </main>
@@ -210,7 +210,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   }
   var NV=false;function myV(){var m=document.body.innerHTML.match(/Ver (\d+)　/);return m?+m[1]:0}
   function chkV(){if(NV){tryUp();return}fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/Ver (\d+)　/);if(m&&+m[1]>myV()){NV=true;tryUp()}}).catch(function(){})}
-  function tryUp(){if(timer||left<total||D.run||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT"&&document.activeElement.value)return;save();try{localStorage.setItem("pomo-upd",myV())}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
+  function tryUp(){if(timer||left<total||D.run||EDIT||DRAG||!$("cf").hidden||document.activeElement&&document.activeElement.tagName==="INPUT"&&document.activeElement.value)return;D.km=D.mode;save();try{localStorage.setItem("pomo-upd",myV())}catch(e){}location.replace(location.pathname+"?u="+Date.now())}
   setInterval(chkV,60000);if(/[?&]u=/.test(location.search))history.replaceState(null,"",location.pathname);
   setTimeout(chkV,5000);(function(){var nv=myV(),o=+localStorage.getItem("pomo-upd")||+localStorage.getItem("pomo-ver")||0;try{localStorage.removeItem("pomo-upd");localStorage.setItem("pomo-ver",nv)}catch(e){}if(!o)return;if(nv<=o)return;var d=document.createElement("div");d.className="tst";d.textContent="🍅 已更新到 Ver "+nv;document.body.appendChild(d);setTimeout(function(){d.classList.add("out")},3500);setTimeout(function(){d.remove()},4000)})();document.addEventListener("visibilitychange",function(){if(!document.hidden)chkV()});window.addEventListener("focus",chkV);setInterval(function(){if(NV)tryUp()},20000);
   function start(){if(timer)return;endAt=Date.now()+left*1000;timer=setInterval(tick,250);D.run={m:D.mode,e:endAt};save();yt(D.mode==="focus");draw();touch()}
@@ -464,7 +464,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     D.tasks.forEach(function(t){if(t.ms&&r.pm&&r.pm[t.ms]!=null)t.pomos=r.pm[t.ms]});
     if(Array.isArray(r.or)){var oi={};r.or.forEach(function(m,i){oi[m]=i});D.tasks=D.tasks.map(function(t,i){return [t,i]}).sort(function(a,b){var x=a[0].ms in oi?oi[a[0].ms]:1e6+a[1],y=b[0].ms in oi?oi[b[0].ms]:1e6+b[1];return x-y}).map(function(p){return p[0]})}
     var a=D.tasks.find(function(x){return x.ms&&x.ms===r.am});D.active=a?a.id:null;
-    var bt=BOOT&&!r.run&&!(r.left>0&&r.left<mins(r.mode));BOOT=false;setMode(bt?"focus":r.mode);
+    var bt=BOOT&&!KM&&!r.run&&!(r.left>0&&r.left<mins(r.mode));BOOT=false;setMode(bt?"focus":r.mode);
     var expired=false;
     if(r.run&&r.endAt){left=(r.endAt-Date.now())/1000;if(left<=0){left=0;expired=true}else start()}
     else if(!bt&&r.left>=0&&r.left<=total)left=r.left;
@@ -539,7 +539,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   $("vol").oninput=function(){D.s.vol=$("vol").value/100};
   $("vol").onchange=function(){D.s.vol=$("vol").value/100;touch();play(D.s.sndF||"bell")};
   syncSoundUI();
-  var BOOT=true,R0=D.run,ok0=R0&&R0.e>Date.now()+1000,pz0=R0&&R0.l>0&&!R0.e;setMode(ok0||pz0?R0.m:"focus");if(ok0){left=(R0.e-Date.now())/1000;start()}else if(pz0){left=Math.min(R0.l,total);D.run=R0;save();draw()}renderList();renderHist();if(!D.ms.tok)ready=true;
+  var KM=D.km;delete D.km;var BOOT=true,R0=D.run,ok0=R0&&R0.e>Date.now()+1000,pz0=R0&&R0.l>0&&!R0.e;setMode(ok0||pz0?R0.m:(KM||"focus"));if(ok0){left=(R0.e-Date.now())/1000;start()}else if(pz0){left=Math.min(R0.l,total);D.run=R0;save();draw()}renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
   var YP=null,YW=false;
   function yt(on){YW=on;if(YP&&YP.playVideo){try{on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
