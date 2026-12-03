@@ -61,7 +61,7 @@ li .del{position:absolute;inset:0;border:0;background:#e5484d;color:#fff;display
 .e{filter:grayscale(1);opacity:.35}
 li .c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 li.drag{transform-origin:center}
-li .n{white-space:normal;text-align:right;max-width:45%;font-size:12px;line-height:1.2}
+li .n{white-space:normal;text-align:right;max-width:45%;font-size:18px;line-height:1.2}
 .pk{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:140px;cursor:pointer;text-align:left}
 .pl{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .pl[hidden]{display:none}
@@ -78,7 +78,7 @@ main{position:relative}
 .top{display:flex;align-items:center;gap:8px}.top .tabs{flex:1}
 #cfg{position:absolute;top:64px;left:16px;right:16px;margin:0;z-index:10;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;max-height:75vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:dd .18s ease-out;transform-origin:top right}
 @keyframes dd{from{opacity:0;transform:translateY(-8px) scale(.98)}}
-li .x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px}
+li .x{border:0;background:none;color:var(--muted);font-size:30px;line-height:1;cursor:pointer;padding:0 4px}
 .empty{color:var(--muted);text-align:center;padding:16px 0}
 details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;color:var(--muted)}
@@ -93,6 +93,8 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .wide{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
+.ed{flex:1;min-width:0;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--accent);border-radius:6px;padding:2px 6px}
+.cf{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;animation:cfi .15s}.cf[hidden]{display:none}.cfb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.cft{font-weight:700;font-size:17px}.cfb p{color:var(--muted);font-size:14px;margin:8px 0 18px}.cfr{display:flex;gap:10px}.cfr .btn{flex:1}@keyframes cfi{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.prog{transition:none}}
 </style>
 </head>
@@ -148,22 +150,22 @@ h3{font-size:15px;margin:18px 0 0}
     <p class="hint">🍅：選取待辦（橘框）後，每次專注倒數自然結束，該待辦就多一顆🍅，代表這件事花了幾個番茄。按「跳過」不會增加。</p>
     </div>
     <div class="pane" id="pg-set" hidden>
-    <h3>Microsoft To Do 同步</h3>
+    <h3 style="display:flex;align-items:baseline;gap:8px">Microsoft To Do 同步<span class="hint" id="ms-st" style="margin:0 0 0 auto;font-weight:400;text-align:right"></span></h3>
     <input class="wide" id="ms-id" hidden placeholder="應用程式（用戶端）識別碼 Client ID" autocomplete="off">
     <div class="row"><button class="btn" id="ms-in">連結 Microsoft</button><button class="btn" id="ms-sync">立即同步</button><button class="btn" id="ms-out">中斷連結</button></div>
     <div class="set"><label for="ms-list">待辦清單</label><select id="ms-list" class="sel"><option value="">（連結後載入）</option></select></div>
-    <p class="hint" id="ms-st"></p>
     <div class="row">
       <button class="btn" id="exp">匯出資料</button>
       <button class="btn" id="imp">匯入資料</button>
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 8　2026/12/3 03:22</p>
+    <p class="hint" style="text-align:right">Ver 9　2026/12/3 09:25</p>
     </div>
   </details>
 </main>
 
+<div id="cf" class="cf" hidden><div class="cfb"><div class="cft">🍅 歸零組數</div><p>要把輪數與今天完成的番茄數歸零嗎？<br>完成紀錄不會被刪除。</p><div class="cfr"><button class="btn" id="cf-no">取消</button><button class="btn main" id="cf-ok">歸零</button></div></div></div>
 <script>
 (function(){
   var KEY="pomo-v1";
@@ -224,7 +226,7 @@ h3{font-size:15px;margin:18px 0 0}
   }
   $("go").onclick=function(){try{ac()}catch(e){}if(V){setMode(V);start();return}timer?(stop(),draw(),touch()):start()};
   $("reset").onclick=function(){setMode(V||D.mode)};
-  $("reset-all").onclick=function(){if(!confirm("要把輪數與今天完成的番茄數歸零嗎？完成紀錄不會被刪除。"))return;D.round=0;D.days[dk()]=0;setMode("focus")};
+  $("reset-all").onclick=function(){$("cf").hidden=false};$("cf-no").onclick=function(){$("cf").hidden=true};$("cf").onclick=function(e){if(e.target.id==="cf")$("cf").hidden=true};$("cf-ok").onclick=function(){$("cf").hidden=true;D.round=0;D.days[dk()]=0;setMode("focus")};
   $("skip").onclick=function(){
     if(D.mode==="focus"){D.round++;setMode(nb())}else setMode("focus");
   };
@@ -234,9 +236,12 @@ h3{font-size:15px;margin:18px 0 0}
   document.querySelectorAll("#mt button").forEach(function(b){b.onclick=function(){view(b.dataset.m)}});
   document.addEventListener("visibilitychange",function(){if(timer)tick()});
 
-  var DRAG=false,RL=false;
+  var DRAG=false,RL=false,EDIT=false,LT=null;
+  function editT(t){var li=$("list").querySelector('li[data-id="'+t.id+'"]');if(!li)return;var tx=li.querySelector(".t"),inp=document.createElement("input"),dn=false;inp.className="ed";inp.value=t.text;tx.replaceWith(inp);EDIT=true;inp.focus();inp.select();
+    function fin(ok){if(dn)return;dn=true;EDIT=false;var v=inp.value.trim();if(ok&&v&&v!==t.text){t.text=v;t.mod=Date.now();var mid=t.ms;if(mid)ms(async function(){await g(TP()+mid,"PATCH",{title:v})});save();touch()}renderList();draw()}
+    inp.onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();fin(true)}else if(e.key==="Escape")fin(false)};inp.onblur=function(){fin(true)}}
   function renderList(){
-    if(DRAG){RL=true;return}
+    if(DRAG||EDIT){RL=true;return}
     var seen={};D.tasks=D.tasks.filter(function(t){if(seen[t.id])return false;seen[t.id]=1;return true});
     var ul=$("list");ul.innerHTML="";
     if(!D.tasks.some(function(t){return !t.done})){ul.innerHTML='<div class="empty">還沒有待辦，先新增一件要做的事。</div>'}
@@ -246,7 +251,7 @@ h3{font-size:15px;margin:18px 0 0}
       var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.setAttribute("aria-label","完成");
       cb.onchange=function(){if(cb.checked)cheer();setDone(t,cb.checked)};
       var tx=document.createElement("span");tx.className="t";tx.textContent=t.text;
-      tx.onclick=function(){if(c.dataset.sw)return;if(li.classList.contains("open")){closeSw();return}D.active=(D.active===t.id?null:t.id);touch();renderList();draw()};
+      tx.onclick=function(){if(c.dataset.sw)return;if(li.classList.contains("open")){closeSw();return}var now=Date.now();if(LT&&LT.id===t.id&&now-LT.t<400){D.active=LT.a;LT=null;renderList();draw();editT(t);return}LT={id:t.id,t:now,a:D.active};D.active=(D.active===t.id?null:t.id);touch();renderList();draw()};
       var n=document.createElement("span");n.className="n";if(t.pomos)n.textContent="🍅".repeat(t.pomos);else n.innerHTML='<span class="e">🍅</span>';n.title="這件事已完成的專注次數";
       var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","刪除");
       x.onclick=function(){var mid=t.ms;ms(async function(){if(mid)await g(TP()+mid,"DELETE")});D.tasks=D.tasks.filter(function(y){return y.id!==t.id});if(D.active===t.id)D.active=null;save();renderList();draw()};
