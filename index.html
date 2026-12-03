@@ -24,14 +24,14 @@ main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
 .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
 .tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;padding:8px 0;border-radius:999px;cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.dial{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:28px auto 8px}
+.dial{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:28px auto 8px}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
-.dial circle{fill:none;stroke-width:10}
+.dial circle{fill:none;stroke-width:8}
 .track{stroke:var(--line)}
 .prog{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
 .time{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .time b{font-size:clamp(48px,16vw,68px);font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
-.time span{color:var(--ink,inherit);font-size:19px;font-weight:700;line-height:1.3;margin:10px auto 0;max-width:200px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-all}
+.time span{color:var(--ink,inherit);font-size:19px;font-weight:700;line-height:1.3;margin:10px auto 0;max-width:min(66vw,250px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;word-break:break-all}
 .time span.no{color:var(--muted);font-size:14px;font-weight:400}
 .ctrl{display:flex;gap:10px;justify-content:center;margin:14px 0 6px}
 button.btn{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;border-radius:12px;cursor:pointer}
@@ -177,7 +177,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 22　2026/12/3 11:47</p>
+    <p class="hint" style="text-align:right">Ver 23　2026/12/3 11:57</p>
     </div>
   </details>
 </main>
