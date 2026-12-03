@@ -31,7 +31,8 @@ main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
 .prog{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
 .time{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .time b{font-size:clamp(48px,16vw,68px);font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
-.time span{color:var(--muted);font-size:14px;margin-top:8px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time span{color:var(--ink,inherit);font-size:19px;font-weight:700;line-height:1.3;margin:10px auto 0;max-width:200px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-all}
+.time span.no{color:var(--muted);font-size:14px;font-weight:400}
 .ctrl{display:flex;gap:10px;justify-content:center;margin:14px 0 6px}
 button.btn{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;border-radius:12px;cursor:pointer}
 button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;min-width:120px}
@@ -176,7 +177,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 20　2026/12/3 11:07</p>
+    <p class="hint" style="text-align:right">Ver 21　2026/12/3 11:45</p>
     </div>
   </details>
 </main>
@@ -212,7 +213,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     $("go").textContent=timer?"暫停":(left<total?"繼續":"開始");}
     document.title=(timer?fmt(left)+" ・ ":"")+NAMES[D.mode]+" ・ 番茄鐘";
     var t=D.tasks.find(function(x){return x.id===D.active});
-    $("cur").textContent=t?t.text:"尚未選擇待辦";
+    $("cur").textContent=t?t.text:"尚未選擇待辦";$("cur").className=t?"":"no";
     $("count").textContent="今天完成 "+(D.days[dk()]||0)+" 個番茄";
     var e=D.s.every,n=D.round,full=(D.mode==="long"&&n>0&&n%e===0),cyc=full?n/e:Math.floor(n/e)+1,f=full?e:n%e;
     $("round").textContent="第 "+cyc+" 輪　"+"🍅".repeat(f)+"◌".repeat(e-f);
