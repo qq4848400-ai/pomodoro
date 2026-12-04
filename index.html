@@ -180,7 +180,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 38　2026/12/4 14:04</p>
+    <p class="hint" style="text-align:right">Ver 39　2026/12/4 14:06</p>
     </div>
   </details>
 </main>
@@ -587,7 +587,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   function sparkRain(){var v=D.s.vol==null?0.6:D.s.vol,m=Math.max(0.02,v*0.5);try{for(var i=0;i<18;i++){var t=0.35+i*0.07+Math.random()*0.04,f=1200+Math.random()*1400;tone(f,t,0.3,"sine",m*.3);tone(f*1.5,t+0.04,0.4,"sine",m*.18)}[523,659,784,1047,1319,1568,2093].forEach(function(f,i){tone(f,1.7+i*0.07,i<6?0.2:1.2,"triangle",m*.9)})}catch(e){}}
   function jackpot(){
     var td=new Date().toDateString(),A={};try{A=JSON.parse(localStorage.getItem("pomo-ach"))||{}}catch(e){}if(A.d!==td)A={d:td,n:0,c:0,t:0};A.n++;A.c=A.n;A.t=Date.now();try{localStorage.setItem("pomo-ach",JSON.stringify(A))}catch(e){}
-    var N=A.n,TT={3:"三連勝！",5:"五殺！",8:"超神！",10:"傳說級！"}[N]||(N>10&&N%5==0?"無人能擋！":"完成！"),SUB="🏆 今日第 "+N+" 個任務"+(A.c>1?"　🔥連擊 x"+A.c:"");
+    var N=A.n,TT={3:"三連勝！",5:"五殺！",8:"超神！",10:"傳說級！"}[N]||(N>10&&N%5==0?"無人能擋！":"完成！"),SUB="🔥 今日連擊 x "+N;
     try{navigator.vibrate&&navigator.vibrate([40,30,80])}catch(e){}
     var cs=getComputedStyle(document.documentElement),AC=cs.getPropertyValue("--accent").trim()||"#E5472B",SF=cs.getPropertyValue("--surface").trim()||"#fff",IK=cs.getPropertyValue("--ink").trim()||"#1E2A28";
     var W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1),cv=document.createElement("canvas");cv.width=W*dpr;cv.height=H*dpr;
