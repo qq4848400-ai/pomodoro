@@ -180,7 +180,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 41　2026/12/4 15:26</p>
+    <p class="hint" style="text-align:right">Ver 42　2026/12/4 15:26</p>
     </div>
   </details>
 </main>
@@ -411,7 +411,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     var t0=new Date();t0.setHours(0,0,0,0);var box=h,WD="日一二三四五六";
     D.hist.slice(0,100).forEach(function(e){
       var d=new Date(e.t),day=(d.getMonth()+1)+"/"+d.getDate();
-      if(day!==last){last=day;var d0=new Date(d);d0.setHours(0,0,0,0);var ago=Math.round((t0-d0)/864e5),k=d0.getTime(),op=HOPEN[k]!=null?HOPEN[k]:ago<=2;
+      if(day!==last){last=day;var d0=new Date(d);d0.setHours(0,0,0,0);var ago=Math.round((t0-d0)/864e5),k=d0.getTime(),op=HOPEN[k]!=null?HOPEN[k]:ago===0;
         var s=document.createElement("div");s.className="hdy";s.innerHTML='<b>'+(ago?"":"今天")+'</b> '+day+'（'+WD[d.getDay()]+'）<span class="hc"></span><i>'+(op?"▾":"▸")+'</i>';
         box=document.createElement("div");box.hidden=!op;(function(k,s,b){s.onclick=function(){HOPEN[k]=b.hidden;b.hidden=!b.hidden;s.lastChild.textContent=b.hidden?"▸":"▾"}})(k,s,box);h.append(s,box)}
       box.dataset.n=(+box.dataset.n||0)+1;box.previousSibling.querySelector(".hc").textContent=box.dataset.n+" 項";
