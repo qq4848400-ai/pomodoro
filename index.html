@@ -180,7 +180,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 44　2026/12/6 19:31</p>
+    <p class="hint" style="text-align:right">Ver 45　2026/12/6 21:28</p>
     </div>
   </details>
 </main>
@@ -363,7 +363,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   function add(){
     var v=$("in").value.trim();if(!v)return;
     var t={id:Date.now().toString(36),text:v,done:false,pomos:0};
-    D.tasks.push(t);if(!D.active)D.active=t.id;t.mod=Date.now();ms(async function(){var c=await g("/me/todo/lists/"+D.ms.list+"/tasks","POST",{title:t.text});t.ms=c.id;save()});
+    D.tasks.unshift(t);if(!D.active)D.active=t.id;t.mod=Date.now();ms(async function(){var c=await g("/me/todo/lists/"+D.ms.list+"/tasks","POST",{title:t.text});t.ms=c.id;save()});
     $("in").value="";renderList();draw();
   }
   $("addb").onclick=add;
