@@ -104,7 +104,9 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .wide{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
-#pg-snd h3{font-size:19px;font-weight:800;color:var(--accent);margin-top:20px}
+#pg-snd h3{font-size:23px;font-weight:800;color:var(--accent);margin-top:22px;padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.rw{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;padding:6px 8px;margin:-4px -8px;border-radius:10px;transition:background .15s}
+@media(hover:hover){.rw:hover{background:color-mix(in srgb,var(--accent) 13%,transparent)}}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
 .ed{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;outline:none!important;caret-color:var(--accent)}
 .cf{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;animation:cfi .15s}.cf[hidden]{display:none}.cfb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.cft{font-weight:700;font-size:17px}.cfb p{color:var(--muted);font-size:14px;margin:8px 0 18px}.cfr{display:flex;gap:10px}.cfr .btn{flex:1}.tsb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;animation:cfi .2s;transition:opacity .4s;cursor:pointer}.tsb.out{opacity:0}
@@ -187,7 +189,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 49　2026/12/8 08:52</p>
+    <p class="hint" style="text-align:right">Ver 50　2026/12/8 08:54</p>
     </div>
   </details>
 </main>
@@ -284,6 +286,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   $("skip").onclick=function(){
     if(D.mode==="focus"){D.round++;setMode(nb())}else setMode("focus");
   };
+  document.querySelectorAll("#cfg .set").forEach(function(st){[].slice.call(st.children).forEach(function(e){var n=e.nextElementSibling;if(/^(SPAN|LABEL)$/.test(e.tagName)&&n&&!/^(SPAN|LABEL)$/.test(n.tagName)){var w=document.createElement("div");w.className="rw";st.insertBefore(w,e);w.append(e,n)}})});
   $("gear").onclick=function(){var c=$("cfg"),o=!c.open;c.open=o;$("gear").setAttribute("aria-expanded",o);};
   document.addEventListener("click",function(e){var c=$("cfg");if(c.open&&document.contains(e.target)&&!c.contains(e.target)&&!$("gear").contains(e.target)){c.open=false;$("gear").setAttribute("aria-expanded",false)}});
   document.querySelectorAll("#stabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#stabs button").forEach(function(o){o.setAttribute("aria-pressed",o===b);$(o.dataset.p).hidden=(o!==b)});if(b.dataset.p==="pg-stat")cal(true)}});
