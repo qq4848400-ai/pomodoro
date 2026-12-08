@@ -189,7 +189,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 53　2026/12/8 18:04</p>
+    <p class="hint" style="text-align:right">Ver 54　2026/12/8 18:10</p>
     </div>
   </details>
 </main>
@@ -439,16 +439,18 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     location.href=AUTH+"authorize?"+new URLSearchParams(Object.assign({client_id:D.ms.id,response_type:"code",redirect_uri:RU,scope:SC,code_challenge:ch,code_challenge_method:"S256"},sil?{prompt:"none"}:{}));
   }
   async function tokenReq(p){
-    var r=await fetch(AUTH+"token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({client_id:D.ms.id,redirect_uri:RU,scope:SC},p))});
+    var r=await fx(AUTH+"token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({client_id:D.ms.id,redirect_uri:RU,scope:SC},p))});
     var j=await r.json();if(!j.access_token){if(p.grant_type==="refresh_token")expd();throw new Error(p.grant_type==="refresh_token"?EXM:(j.error_description||"授權失敗"))}D.ms.exp=false;
     D.ms.tok={a:j.access_token,r:j.refresh_token||(D.ms.tok&&D.ms.tok.r),e:Date.now()+j.expires_in*1000-60000};save();
   }
   var EXM="登入已過期，請按「重新登入 Microsoft」";
   function expd(){delete D.ms.tok;D.ms.exp=true;save();msB();
     if(!D.run&&!document.hidden&&!sessionStorage.getItem("sil")){sessionStorage.setItem("sil","1");setTimeout(function(){login(true)},300)}}
+  async function fx(u,o){for(var i=0;;i++){try{return await fetch(u,o)}catch(e){if(i>=2)throw new Error(NET);await new Promise(function(r){setTimeout(r,1500*(i+1))})}}}
+  var NET="網路不穩，稍後會自動重試";
   async function g(path,method,body){
     if(Date.now()>D.ms.tok.e)await tokenReq({grant_type:"refresh_token",refresh_token:D.ms.tok.r});
-    var r=await fetch("https://graph.microsoft.com/v1.0"+path,{method:method||"GET",headers:{Authorization:"Bearer "+D.ms.tok.a,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+    var r=await fx("https://graph.microsoft.com/v1.0"+path,{method:method||"GET",headers:{Authorization:"Bearer "+D.ms.tok.a,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
     if(r.status===204)return null;if(r.status===401){expd();throw new Error(EXM)}if(!r.ok)throw new Error("錯誤 "+r.status);return r.json();
   }
   async function sync(){
@@ -481,7 +483,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       if(!keep.some(function(x){return x.id===D.active}))D.active=null;
       save();renderList();draw();
       setSt("已同步 "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}));
-    }catch(e){setSt("同步失敗："+e.message)}
+    }catch(e){setSt(e.message===NET||e.message===EXM?e.message:"同步失敗："+e.message)}
   }
   var listsLoaded=false;
   function fillLists(l){
