@@ -144,13 +144,17 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     <summary hidden>設定</summary>
     <div class="tabs st" id="stabs" role="group" aria-label="設定分類"><button data-p="pg-stat" aria-pressed="false">統計</button><button data-p="pg-snd" aria-pressed="true">音樂</button><button data-p="pg-time" aria-pressed="false">時間</button><button data-p="pg-set" aria-pressed="false">備份</button></div>
     <div class="pane" id="pg-snd">
-    <h3>音樂設定</h3>
+    <h3>背景音樂</h3>
+    <div class="set">
+      <span>專注背景音樂</span><button class="sel pk" id="bg-f"></button><div class="pl" id="bg-f-l" hidden></div>
+      <span>休息背景音樂</span><button class="sel pk" id="bg-b"></button><div class="pl" id="bg-b-l" hidden></div>
+      <label for="bgv">音量</label><input id="bgv" type="range" min="1" max="100">
+    </div>
+    <h3>鈴聲</h3>
     <div class="set">
       <span>專注結束</span><button class="sel pk" id="snd-f"></button><div class="pl" id="snd-f-l" hidden></div>
       <span>休息結束</span><button class="sel pk" id="snd-b"></button><div class="pl" id="snd-b-l" hidden></div>
       <span>完成待辦音效</span><button class="sel pk" id="snd-d"></button><div class="pl" id="snd-d-l" hidden></div>
-      <span>專注背景音樂</span><button class="sel pk" id="bg-f"></button><div class="pl" id="bg-f-l" hidden></div>
-      <span>休息背景音樂</span><button class="sel pk" id="bg-b"></button><div class="pl" id="bg-b-l" hidden></div>
       <label for="vol">音量</label><input id="vol" type="range" min="1" max="100">
     </div>
     </div>
@@ -182,7 +186,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 47　2026/12/8 08:43</p>
+    <p class="hint" style="text-align:right">Ver 48　2026/12/8 08:47</p>
     </div>
   </details>
 </main>
@@ -632,7 +636,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   }
   function cheer(){var k=D.s.sndD||"tada";try{if(k!=="none"){var a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime,v=(D.s.vol==null?0.6:D.s.vol)*.25;o.type="sawtooth";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(1400,t+1.35);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.01,v*.35),t+1.2);g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.45);setTimeout(function(){play(k);sparkRain()},1400)}}catch(e){}jackpot()}
   var BGM={yt:"輕音樂",white:"白噪音",rain:"雨聲",wave:"海浪",none:"靜音"},NZ=null,BGON=false,PVT=0;
-  function nzV(){return (D.s.vol==null?0.6:D.s.vol)*.35}
+  function bgV(){return D.s.bgv==null?0.6:D.s.bgv}function nzV(){return bgV()*.35}window.ytV=ytV;function ytV(){if(YP&&YP.setVolume)try{YP.setVolume(Math.round(bgV()*100))}catch(e){}}
   function nzStop(){if(!NZ)return;var n=NZ;NZ=null;try{n.g.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(function(){try{n.x.forEach(function(o){o.stop()})}catch(e){}},1500)}catch(e){}}
   function nzStart(k){nzStop();var a=ac(),sr=a.sampleRate,n=sr*4,b=a.createBuffer(1,n,sr),d=b.getChannelData(0),l=0,i;
     for(i=0;i<n;i++){var w=Math.random()*2-1;if(k==="wave"){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}
@@ -655,14 +659,15 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
         r.append(nm,pv);l.appendChild(r)})}
     b.onclick=function(){var o=l.hidden;document.querySelectorAll(".pl").forEach(function(z){z.hidden=true});l.hidden=!o};upd();return upd}
   var PU=[["snd-f","sndF","bell",SOUNDS,play],["snd-b","sndB","chime",SOUNDS,play],["snd-d","sndD","tada",DONE,play],["bg-f","bgF","yt",BGM,bgPv,bgRe],["bg-b","bgB","none",BGM,bgPv,bgRe]].map(mkPick);
-  function syncSoundUI(){PU.forEach(function(f){f()});$("vol").value=Math.round((D.s.vol==null?0.6:D.s.vol)*100)}
-  $("vol").oninput=function(){D.s.vol=$("vol").value/100;if(NZ)NZ.g.gain.value=nzV()};
+  function syncSoundUI(){PU.forEach(function(f){f()});$("vol").value=Math.round((D.s.vol==null?0.6:D.s.vol)*100);$("bgv").value=Math.round(bgV()*100)}
+  $("vol").oninput=function(){D.s.vol=$("vol").value/100};
+  $("bgv").oninput=function(){D.s.bgv=$("bgv").value/100;if(NZ)NZ.g.gain.value=nzV();ytV()};$("bgv").onchange=function(){D.s.bgv=$("bgv").value/100;touch()};
   $("vol").onchange=function(){D.s.vol=$("vol").value/100;touch();play(D.s.sndF||"bell")};
   syncSoundUI();
   var KM=D.km;delete D.km;var BOOT=true,R0=D.run,ok0=R0&&R0.e>Date.now()+1000,pz0=R0&&R0.l>0&&!R0.e;var ex0=R0&&R0.e&&!ok0;setMode(ok0||pz0||ex0?R0.m:(KM||"focus"));if(ok0){left=(R0.e-Date.now())/1000;start()}else if(ex0){endAt=R0.e;left=0;finish()}else if(pz0){left=Math.min(R0.l,total);D.run=R0;save();draw()}renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
   var YP=null,YW=false;
-  function yt(on){YW=on;if(YP&&YP.playVideo){try{on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
+  function yt(on){YW=on;if(YP&&YP.playVideo){try{if(on&&window.ytV)window.ytV();on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
   (function(){var d=document.createElement("div");d.id="ytp";d.style.cssText="position:fixed;left:-9999px;top:0;width:200px;height:200px";document.body.appendChild(d);
     window.onYouTubeIframeAPIReady=function(){YP=new YT.Player("ytp",{videoId:"qmInx4FTrw8",playerVars:{playsinline:1,controls:0,loop:1,playlist:"qmInx4FTrw8"},events:{onReady:function(){if(YW)YP.playVideo()},onStateChange:function(e){if(e.data===0&&YW){YP.seekTo(0);YP.playVideo()}}}})};
     var sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)})();
