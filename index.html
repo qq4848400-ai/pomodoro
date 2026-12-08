@@ -104,6 +104,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .wide{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
+#pg-snd h3{font-size:19px;font-weight:800;color:var(--accent);margin-top:20px}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
 .ed{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;outline:none!important;caret-color:var(--accent)}
 .cf{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px;animation:cfi .15s}.cf[hidden]{display:none}.cfb{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;max-width:320px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.cft{font-weight:700;font-size:17px}.cfb p{color:var(--muted);font-size:14px;margin:8px 0 18px}.cfr{display:flex;gap:10px}.cfr .btn{flex:1}.tsb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;animation:cfi .2s;transition:opacity .4s;cursor:pointer}.tsb.out{opacity:0}
@@ -142,7 +143,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 
   <details id="cfg">
     <summary hidden>設定</summary>
-    <div class="tabs st" id="stabs" role="group" aria-label="設定分類"><button data-p="pg-stat" aria-pressed="false">統計</button><button data-p="pg-snd" aria-pressed="true">音樂</button><button data-p="pg-time" aria-pressed="false">時間</button><button data-p="pg-set" aria-pressed="false">備份</button></div>
+    <div class="tabs st" id="stabs" role="group" aria-label="設定分類"><button data-p="pg-snd" aria-pressed="true">音樂</button><button data-p="pg-stat" aria-pressed="false">統計</button><button data-p="pg-time" aria-pressed="false">時間</button><button data-p="pg-set" aria-pressed="false">備份</button></div>
     <div class="pane" id="pg-snd">
     <h3>背景音樂</h3>
     <div class="set">
@@ -186,7 +187,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 48　2026/12/8 08:47</p>
+    <p class="hint" style="text-align:right">Ver 49　2026/12/8 08:52</p>
     </div>
   </details>
 </main>
