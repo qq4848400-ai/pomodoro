@@ -104,7 +104,7 @@ input[type=range]{accent-color:var(--accent);width:120px}
 .wide{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
 .h{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 h3{font-size:15px;margin:18px 0 0}
-#pg-snd h3{font-size:23px;font-weight:800;color:var(--accent);margin-top:22px;padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+#pg-snd h3{font-size:19px;font-weight:800;color:var(--accent);margin-top:20px;padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--accent) 30%,transparent)}
 .rw{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;padding:6px 8px;margin:-4px -8px;border-radius:10px;transition:background .15s}
 @media(hover:hover){.rw:hover{background:color-mix(in srgb,var(--accent) 13%,transparent)}}
 a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none}
@@ -189,7 +189,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 50　2026/12/8 08:54</p>
+    <p class="hint" style="text-align:right">Ver 51　2026/12/8 08:56</p>
     </div>
   </details>
 </main>
@@ -660,7 +660,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       Object.keys(p[3]).forEach(function(k){var r=document.createElement("div");r.className="po"+(k===v?" on":"");
         var nm=document.createElement("button");nm.className="nm";nm.textContent=p[3][k];nm.onclick=function(){D.s[p[1]]=k;touch();upd();l.hidden=true;if(p[5])p[5]()};
         var pv=document.createElement("button");pv.className="pv";pv.setAttribute("aria-label","試聽 "+p[3][k]);pv.innerHTML=PLAY;pv.onclick=function(){try{ac()}catch(e){}p[4](k);clearTimeout(pv._t);pv.innerHTML=WAVE;pv._t=setTimeout(function(){pv.innerHTML=PLAY},(DUR[k]||1)*1000)};
-        r.append(nm,pv);l.appendChild(r)})}
+        k==="none"?r.append(nm):r.append(nm,pv);l.appendChild(r)})}
     b.onclick=function(){var o=l.hidden;document.querySelectorAll(".pl").forEach(function(z){z.hidden=true});l.hidden=!o};upd();return upd}
   var PU=[["snd-f","sndF","bell",SOUNDS,play],["snd-b","sndB","chime",SOUNDS,play],["snd-d","sndD","tada",DONE,play],["bg-f","bgF","yt",BGM,bgPv,bgRe],["bg-b","bgB","none",BGM,bgPv,bgRe]].map(mkPick);
   function syncSoundUI(){PU.forEach(function(f){f()});$("vol").value=Math.round((D.s.vol==null?0.6:D.s.vol)*100);$("bgv").value=Math.round(bgV()*100)}
