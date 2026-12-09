@@ -189,7 +189,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 54　2026/12/8 18:10</p>
+    <p class="hint" style="text-align:right">Ver 55　2026/12/9 12:32</p>
     </div>
   </details>
 </main>
@@ -645,7 +645,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       if(e<T)requestAnimationFrame(fr);else cv.remove()})(t0);
   }
   function cheer(){var k=D.s.sndD||"tada";try{if(k!=="none"){var a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime,v=(D.s.vol==null?0.6:D.s.vol)*.25;o.type="sawtooth";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(1400,t+1.35);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.01,v*.35),t+1.2);g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.45);setTimeout(function(){play(k);sparkRain()},1400)}}catch(e){}jackpot()}
-  var BGM={yt:"輕音樂",white:"白噪音",rain:"雨聲",wave:"海浪",none:"靜音"},NZ=null,BGON=false,PVT=0;
+  var BGM={yt:"輕音樂",tara:"生命的禮物（綠度母咒）",white:"白噪音",rain:"雨聲",wave:"海浪",none:"靜音"},NZ=null,BGON=false,PVT=0;
   function bgV(){return D.s.bgv==null?0.6:D.s.bgv}function nzV(){return bgV()*.35}window.ytV=ytV;function ytV(){if(YP&&YP.setVolume)try{YP.setVolume(Math.round(bgV()*100))}catch(e){}}
   function nzStop(){if(!NZ)return;var n=NZ;NZ=null;try{n.g.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(function(){try{n.x.forEach(function(o){o.stop()})}catch(e){}},1500)}catch(e){}}
   function nzStart(k){nzStop();var a=ac(),sr=a.sampleRate,n=sr*4,b=a.createBuffer(1,n,sr),d=b.getChannelData(0),l=0,i;
@@ -656,10 +656,10 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     if(k==="wave"){var m=a.createGain(),o=a.createOscillator(),og=a.createGain();m.gain.value=.55;o.frequency.value=.09;og.gain.value=.45;o.connect(og);og.connect(m.gain);last.connect(m);last=m;o.start();x.push(o)}
     last.connect(g);g.connect(a.destination);s.start();NZ={g:g,x:x}}
   function bgK(){return D.mode==="focus"?(D.s.bgF||"yt"):(D.s.bgB||"none")}
-  function bg(on){BGON=on;clearTimeout(PVT);var k=on?bgK():"none";if(!(k in BGM))k="none";yt(k==="yt");if(k==="yt"||k==="none")nzStop();else{try{nzStart(k)}catch(e){}}}
+  function bg(on){BGON=on;clearTimeout(PVT);var k=on?bgK():"none";if(!(k in BGM))k="none";yt(k);if(k==="yt"||k==="tara"||k==="none")nzStop();else{try{nzStart(k)}catch(e){}}}
   function bgRe(){if(timer)bg(true)}
-  function bgPv(k){if(timer)return;clearTimeout(PVT);yt(k==="yt");if(k==="yt"||k==="none")nzStop();else{try{nzStart(k)}catch(e){}}PVT=setTimeout(function(){if(!timer){yt(false);nzStop()}},(DUR[k]||1)*1000)}
-  var DUR={yt:5,white:5,rain:5,wave:8,bell:2.1,chime:1.6,wood:.7,bowl:3.5,marimba:1.2,beep:.7,tada:1.2,coin:.6,sparkle:.8,none:.4},
+  function bgPv(k){if(timer)return;clearTimeout(PVT);yt(k);if(k==="yt"||k==="tara"||k==="none")nzStop();else{try{nzStart(k)}catch(e){}}PVT=setTimeout(function(){if(!timer){yt("");nzStop()}},(DUR[k]||1)*1000)}
+  var DUR={yt:5,tara:5,white:5,rain:5,wave:8,bell:2.1,chime:1.6,wood:.7,bowl:3.5,marimba:1.2,beep:.7,tada:1.2,coin:.6,sparkle:.8,none:.4},
   WAVE='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="#fff"><rect class="wb" x="7" y="8" width="2" height="8" rx="1"/><rect class="wb" x="11" y="6" width="2" height="12" rx="1" style="animation-delay:.15s"/><rect class="wb" x="15" y="8" width="2" height="8" rx="1" style="animation-delay:.3s"/></g></svg>';
   function mkPick(p){var b=$(p[0]),l=$(p[0]+"-l");
     function upd(){var v=D.s[p[1]]||p[2];if(!(v in p[3])){v=p[2];D.s[p[1]]=v}b.innerHTML="<span>"+p[3][v]+'</span><span aria-hidden="true">▾</span>';l.innerHTML="";
@@ -677,9 +677,9 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   var KM=D.km;delete D.km;var BOOT=true,R0=D.run,ok0=R0&&R0.e>Date.now()+1000,pz0=R0&&R0.l>0&&!R0.e;var ex0=R0&&R0.e&&!ok0;setMode(ok0||pz0||ex0?R0.m:(KM||"focus"));if(ok0){left=(R0.e-Date.now())/1000;start()}else if(ex0){endAt=R0.e;left=0;finish()}else if(pz0){left=Math.min(R0.l,total);D.run=R0;save();draw()}renderList();renderHist();if(!D.ms.tok)ready=true;
 })();
   var YP=null,YW=false;
-  function yt(on){YW=on;if(YP&&YP.playVideo){try{if(on&&window.ytV)window.ytV();on?YP.playVideo():YP.pauseVideo()}catch(e){}}}
+  var YC="qmInx4FTrw8";function yt(k){var v={yt:"qmInx4FTrw8",tara:"hq3YrzNYDGQ"}[k];YW=!!v;if(v&&v!==YC){YC=v;if(YP&&YP.loadVideoById){try{if(window.ytV)window.ytV();YP.loadVideoById(v)}catch(e){}}return}if(YP&&YP.playVideo){try{if(v&&window.ytV)window.ytV();v?YP.playVideo():YP.pauseVideo()}catch(e){}}}
   (function(){var d=document.createElement("div");d.id="ytp";d.style.cssText="position:fixed;left:-9999px;top:0;width:200px;height:200px";document.body.appendChild(d);
-    window.onYouTubeIframeAPIReady=function(){YP=new YT.Player("ytp",{videoId:"qmInx4FTrw8",playerVars:{playsinline:1,controls:0,loop:1,playlist:"qmInx4FTrw8"},events:{onReady:function(){if(YW)YP.playVideo()},onStateChange:function(e){if(e.data===0&&YW){YP.seekTo(0);YP.playVideo()}}}})};
+    window.onYouTubeIframeAPIReady=function(){YP=new YT.Player("ytp",{videoId:YC,playerVars:{playsinline:1,controls:0},events:{onReady:function(){if(YW){if(window.ytV)window.ytV();YP.playVideo()}},onStateChange:function(e){if(e.data===0&&YW){YP.seekTo(0);YP.playVideo()}}}})};
     var sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc)})();
 </script>
 </body>
