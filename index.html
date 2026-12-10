@@ -189,7 +189,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 55　2026/12/9 12:32</p>
+    <p class="hint" style="text-align:right">Ver 56　2026/12/10 11:19</p>
     </div>
   </details>
 </main>
@@ -645,7 +645,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       if(e<T)requestAnimationFrame(fr);else cv.remove()})(t0);
   }
   function cheer(){var k=D.s.sndD||"tada";try{if(k!=="none"){var a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime,v=(D.s.vol==null?0.6:D.s.vol)*.25;o.type="sawtooth";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(1400,t+1.35);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.01,v*.35),t+1.2);g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.45);setTimeout(function(){play(k);sparkRain()},1400)}}catch(e){}jackpot()}
-  var BGM={yt:"輕音樂",tara:"生命的禮物（綠度母咒）",white:"白噪音",rain:"雨聲",wave:"海浪",none:"靜音"},NZ=null,BGON=false,PVT=0;
+  var BGM={yt:"Safe in Your Embrace",tara:"生命的禮物（綠度母咒）",white:"白噪音",rain:"雨聲",wave:"海浪",none:"靜音"},NZ=null,BGON=false,PVT=0;
   function bgV(){return D.s.bgv==null?0.6:D.s.bgv}function nzV(){return bgV()*.35}window.ytV=ytV;function ytV(){if(YP&&YP.setVolume)try{YP.setVolume(Math.round(bgV()*100))}catch(e){}}
   function nzStop(){if(!NZ)return;var n=NZ;NZ=null;try{n.g.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(function(){try{n.x.forEach(function(o){o.stop()})}catch(e){}},1500)}catch(e){}}
   function nzStart(k){nzStop();var a=ac(),sr=a.sampleRate,n=sr*4,b=a.createBuffer(1,n,sr),d=b.getChannelData(0),l=0,i;
