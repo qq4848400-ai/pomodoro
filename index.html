@@ -189,7 +189,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <p class="hint">資料只存在這台裝置的瀏覽器裡。換裝置或要備份時，請用匯出與匯入。</p>
-    <p class="hint" style="text-align:right">Ver 57　2026/12/10 20:13</p>
+    <p class="hint" style="text-align:right">Ver 58　2026/12/10 20:17</p>
     </div>
   </details>
 </main>
@@ -454,18 +454,18 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
     if(r.status===204)return null;if(r.status===401){expd();throw new Error(EXM)}if(!r.ok)throw new Error("錯誤 "+r.status);return r.json();
   }
   function dueDay(d){if(!d||!d.dateTime)return "";var x=d.dateTime;if(/T00:00:00/.test(x)||(d.timeZone&&d.timeZone!=="UTC"))return x.slice(0,10);var t=new Date(x.replace(/\.\d+$/,"")+"Z");return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
-  async function mvToday(){
-    if(!D.ms.inbox||D.ms.inbox===D.ms.list)return;
-    try{var n=new Date(),td=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
-      var a=(await g("/me/todo/lists/"+D.ms.inbox+"/tasks?$top=100&$filter="+encodeURIComponent("status ne 'completed'"))).value||[];
+  async function mvToday(l){
+    var n=new Date(),td=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
+    for(let L of l){if(L.id===D.ms.list)continue;
+    try{var a=(await g("/me/todo/lists/"+L.id+"/tasks?$top=100&$filter="+encodeURIComponent("status ne 'completed'"))).value||[];
       for(let r of a){if(dueDay(r.dueDateTime)!==td)continue;
         var o={title:r.title,importance:r.importance,dueDateTime:r.dueDateTime};
         if(r.body&&r.body.content)o.body={content:r.body.content,contentType:r.body.contentType};
         if(r.isReminderOn&&r.reminderDateTime){o.isReminderOn=true;o.reminderDateTime=r.reminderDateTime}
         if(r.categories&&r.categories.length)o.categories=r.categories;
         await g("/me/todo/lists/"+D.ms.list+"/tasks","POST",o);
-        await g("/me/todo/lists/"+D.ms.inbox+"/tasks/"+r.id,"PATCH",{status:"completed"});
-      }}catch(e){}
+        await g("/me/todo/lists/"+L.id+"/tasks/"+r.id,"PATCH",{status:"completed"});
+      }}catch(e){}}
   }
   async function sync(){
     if(!D.ms.tok)return;setSt("同步中…");
@@ -478,9 +478,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
           D.ms.tomato=true;save();
         }
         if(!D.ms.list||!l.some(function(x){return x.id===D.ms.list})){D.ms.list=((l.find(isT))||l.find(function(x){return x.wellknownListName==="defaultList"})||l[0]).id;D.ms.stid=null}
-        var ib=l.find(function(x){return x.wellknownListName==="defaultList"});D.ms.inbox=ib?ib.id:null;
-        fillLists(l)}
-      await mvToday();
+        fillLists(l);await mvToday(l)}
       var rs=(await g("/me/todo/lists/"+D.ms.list+"/tasks?$top=100")).value,map={},keep=[];
       rs.forEach(function(r){map[r.id]=r});
       for(let t of D.tasks){
